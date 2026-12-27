@@ -78,10 +78,9 @@
       <div class="badge"><span class="bt">عام العزم</span><span class="by">2027</span></div>
     </div>
     <span class="tag" style="margin-top:6px;font-size:15px;color:#FFD84D;-webkit-text-stroke:2px #3A3A3A;paint-order:stroke fill;text-shadow:0 2px 6px rgba(0,0,0,.35);font-weight:900;background:none;border:0;padding:0">عزمنا من عزم حكومتنا</span>
-    <p class="sub home-sub" style="font-size:15px;font-weight:900;color:#0F1B2D">⬇ اختر المحور وسجّل عزمك ⬇</p>
+    <p class="sub home-sub" style="font-size:20px;font-weight:900;color:#E11D2A;text-shadow:0 0 6px rgba(237,28,36,.6),0 0 14px rgba(237,28,36,.35);margin:0"><span style="color:#FFD000;-webkit-text-stroke:1px #3A3A3A">◀</span> اختر المحور وسجّل عزمك <span style="color:#FFD000;-webkit-text-stroke:1px #3A3A3A">▶</span></p>
     <div class="axes" id="trHome"></div>
     <div class="actions">
-      <button class="cta" id="goForm" style="background:transparent;box-shadow:none;border:0;padding:2px 8px;font-size:20px;font-weight:900;color:#E11D2A;text-shadow:0 0 6px rgba(237,28,36,.75),0 0 14px rgba(237,28,36,.45)"><span style="animation:blinkTxt 1.4s ease-in-out infinite;display:inline-block">سجّل عزمك الآن</span></button>
       <a class="ghost2" href="table.html" style="border:0;color:#1E4FA8;font-weight:900;font-size:14px;padding:2px">اطلع على عزائم المشاركين</a>
       <p class="note" style="font-size:12px;font-weight:900;color:#00732F;margin:0">توجد شهادات للمشاركين</p>
     </div>
@@ -341,7 +340,6 @@ async function loadTable() {
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
 function openForm() { if (track < 0) return; $("axisName").textContent = TRACKS[track]; $('formErr').textContent = ''; show('form'); }
-$('goForm').onclick = openForm;
 $('backHome').onclick = () => show('home');
 $('backHome2').onclick = () => show('home');
 buildTracks($('trHome'));
