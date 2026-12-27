@@ -220,6 +220,8 @@ async function showCert(name, axis, goal, code) {
   $('dl').onclick = async (ev) => {
     ev.preventDefault();
     const msg = $('saveMsg');
+    msg.textContent = 'تم حفظ الشهادة على جوالك ✓';
+    msg.className = 'ok';
     try {
       const bin = atob(url.split(',')[1]);
       const bytes = new Uint8Array(bin.length);
