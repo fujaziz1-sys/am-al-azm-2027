@@ -272,23 +272,32 @@ $('certImg').style.cursor = 'pointer';
 $('certImg').onclick = () => $('dl').click();
 
 // إرسال الشهادة للبريد
-$('sendMail').onclick = async () => {
+// إرسال الشهادة للبريد: نموذج مخفي يرسل إلى الخادم مباشرة (يعمل على الجوال والكمبيوتر)
+$('sendMail').onclick = () => {
   const email = $('mailTo').value.trim();
   if (!/^\S+@\S+\.\S+$/.test(email)) { $('mailMsg').className = 'err'; $('mailMsg').textContent = 'اكتب بريداً إلكترونياً صحيحاً أولاً.'; return; }
-  $('mailMsg').className = 'ok'; $('mailMsg').textContent = 'جاري إرسال الشهادة إلى بريدك، انتظر لحظة...';
-  const params = { action: 'mail', email, name: certData.name, axis: certData.axis, goal: certData.goal, code: certData.code };
-  try {
-    await jsonp(params);
-    $('mailMsg').className = 'ok'; $('mailMsg').textContent = 'تم إرسال الشهادة على بريدك.';
-  } catch (e) {
-    // احتياطي للجوال: طلب مباشر بدون قراءة الرد، لأن الإرسال يتم من الخادم
-    try {
-      await fetch(API + '?' + new URLSearchParams(params).toString(), { mode: 'no-cors', cache: 'no-store' });
-      $('mailMsg').className = 'ok'; $('mailMsg').textContent = 'تم إرسال طلب الشهادة على بريدك، تفقد بريدك خلال دقائق.';
-    } catch (e2) {
-      $('mailMsg').className = 'err'; $('mailMsg').textContent = 'تعذر إرسال الشهادة الآن. حاول مرة ثانية.';
-    }
+  let frame = document.getElementById('mailFrame');
+  if (!frame) {
+    frame = document.createElement('iframe');
+    frame.name = 'mailFrame'; frame.id = 'mailFrame';
+    frame.style.display = 'none';
+    document.body.appendChild(frame);
   }
+  const form = document.createElement('form');
+  form.method = 'GET';
+  form.action = API;
+  form.target = 'mailFrame';
+  const fields = { action: 'mail', email, name: certData.name, axis: certData.axis, goal: certData.goal, code: certData.code };
+  Object.keys(fields).forEach(k => {
+    const i = document.createElement('input');
+    i.type = 'hidden'; i.name = k; i.value = fields[k];
+    form.appendChild(i);
+  });
+  document.body.appendChild(form);
+  form.submit();
+  form.remove();
+  $('mailMsg').className = 'ok';
+  $('mailMsg').textContent = 'تم إرسال طلب الشهادة على بريدك، تفقد بريدك خلال دقائق.';
 };
 
 // جدول العزائم
