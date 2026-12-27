@@ -7,52 +7,61 @@
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box}
-  body{margin:0;background:radial-gradient(circle at 50% -10%,#FFF6DA 0,#FAF7F0 55%);color:#0F1B2D;font-family:'Tajawal',system-ui,sans-serif}
-  .wrap{max-width:420px;margin:0 auto;padding:18px;min-height:100vh;display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
-  h1{margin:6px 0 0;font-family:'Noto Naskh Arabic',serif;font-size:28px;text-align:center;letter-spacing:.5px}
-  h1::after{content:"";display:block;width:84px;height:3px;margin:10px auto 0;border-radius:9px;background:linear-gradient(90deg,#C9A227,#00732F,#C9A227)}
-  h2{margin:0;font-size:21px;font-weight:900}
-  p{margin:0;font-size:14px;line-height:1.7;color:#4A5568;text-align:center}
-  .card{background:#fff;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 4px 18px rgba(15,27,45,.08)}
-  .tracks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  .tr{border:1px solid #C9A227;background:#E8D6B0;color:#0F1B2D;border-radius:99px;padding:10px 4px;font-weight:700;font-size:14px;cursor:pointer}
-  .tr.on{background:#0F1B2D;color:#FAF7F0;border-color:#0F1B2D}
-  .tr{transition:transform .2s ease,box-shadow .2s ease}
-  .tr:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(201,162,39,.35)}
-  .tr:active{transform:scale(.97)}
-  button.main,button.gold{transition:transform .15s ease,filter .15s ease}
-  button.main:hover,button.gold:hover{filter:brightness(1.08)}
-  button.main:active,button.gold:active{transform:scale(.98)}
-  body{position:relative;overflow-x:hidden}
+  body{margin:0;min-height:100vh;color:#0F1B2D;font-family:'Tajawal',system-ui,sans-serif;background:radial-gradient(circle at 50% -10%,#FFF6DA 0,#FAF7F0 55%);position:relative;overflow-x:hidden}
   body::before{content:"";position:fixed;inset:0;background:linear-gradient(#00732F 0 33.33%,#FFFFFF 33.33% 66.66%,#000000 66.66%);opacity:.07;pointer-events:none;z-index:0}
   body::after{content:"";position:fixed;top:0;bottom:0;right:0;width:9%;background:#FF0000;opacity:.07;pointer-events:none;z-index:0}
-  .uaeframe{background:linear-gradient(#00732F 0 33.33%,#FFFFFF 33.33% 66.66%,#000000 66.66%);padding:10px;border-radius:24px;border-left:14px solid #FF0000}
-  button.main{background:#0F1B2D;color:#FAF7F0;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:900;cursor:pointer;width:100%}
-  button.gold{background:#C9A227;color:#0F1B2D;border:0;border-radius:14px;padding:13px;font-size:16px;font-weight:900;cursor:pointer;width:100%}
-  button.ghost{background:none;border:0;color:#0F1B2D;font-size:15px;font-weight:700;cursor:pointer;align-self:flex-start;padding:4px 0}
+  .wrap{position:relative;z-index:1;max-width:420px;margin:0 auto;padding:18px;min-height:100vh;display:flex;flex-direction:column;gap:14px}
+  .stripes{height:6px;border-radius:9px;background:linear-gradient(90deg,#00732F 0 33.33%,#FFFFFF 33.33% 66.66%,#000 66.66%)}
+  .home{display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:calc(100vh - 36px);padding:4px 0}
+  .hero{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:8px}
+  .badge{position:relative;width:124px;height:124px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:radial-gradient(circle at 30% 25%,#FFF6D1,#D9B54A 45%,#A8831F 78%,#E8CB6A);box-shadow:inset 0 3px 6px rgba(255,255,255,.7),inset 0 -5px 10px rgba(90,60,0,.35),0 0 0 4px #FBF8EF,0 0 0 6px #C9A227,0 8px 16px rgba(15,27,45,.2);font-family:'Noto Naskh Arabic',serif;color:#5C4208;text-shadow:0 1px 0 rgba(255,255,255,.6),0 -1px 0 rgba(90,60,0,.45)}
+  .badge::before{content:"";position:absolute;inset:9px;border-radius:50%;border:1px dashed rgba(92,66,8,.5)}
+  .bt{font-size:15px;font-weight:700;letter-spacing:.5px}
+  .by{font-size:36px;font-weight:700;line-height:1}
+  .tag{display:inline-block;background:#E4F2E8;color:#00602A;border-radius:99px;padding:5px 13px;font-size:13px;font-weight:700}
+  .sub{margin:0;font-size:14px;line-height:1.7;color:#4A5568;text-align:center}
+  .axes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .axis{cursor:pointer;transition:transform .15s ease,background .15s ease;background:#FFFFFF;border:1.5px solid #E2CF95;border-radius:16px;padding:12px 4px;text-align:center;font-family:inherit;font-weight:900;font-size:14px;color:#0F1B2D;box-shadow:0 3px 8px rgba(15,27,45,.06)}
+  .axis:hover{transform:translateY(-2px)}
+  .axis:active{transform:scale(.96)}
+  .axis .ico{display:block;font-size:34px;line-height:1.2;margin-bottom:6px}
+  .axis.on{background:#0F1B2D;color:#FBF8EF;border-color:#0F1B2D}
+  .actions{display:flex;flex-direction:column;gap:10px}
+  .cta{display:block;width:100%;text-align:center;border:0;border-radius:16px;padding:16px;font-family:inherit;font-size:17px;font-weight:900;color:#0F1B2D;background:linear-gradient(90deg,#F4DE94,#C9A227);box-shadow:0 8px 18px rgba(201,162,39,.28);cursor:pointer}
+  .ghost2{display:block;width:100%;text-align:center;border:1.5px solid #0F1B2D;border-radius:16px;padding:14px;font-family:inherit;font-size:15px;font-weight:700;color:#0F1B2D;background:transparent;text-decoration:none;box-sizing:border-box}
+  .note{text-align:center;font-size:12.5px;color:#6B7280;margin:0;line-height:1.6}
+  .card{background:#fff;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 4px 18px rgba(15,27,45,.08)}
+  h2{margin:0;font-size:21px;font-weight:900}
+  p{margin:0;font-size:14px;line-height:1.7;color:#4A5568;text-align:center}
+  button.main{background:#0F1B2D;color:#FAF7F0;border:0;border-radius:14px;padding:15px;font-family:inherit;font-size:17px;font-weight:900;cursor:pointer;width:100%}
+  button.gold{background:#C9A227;color:#0F1B2D;border:0;border-radius:14px;padding:13px;font-family:inherit;font-size:16px;font-weight:900;cursor:pointer;width:100%}
+  button.ghost{background:none;border:0;color:#0F1B2D;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;align-self:flex-start;padding:4px 0}
   label{font-weight:700;font-size:14px}
   input,textarea{padding:13px;border:1px solid #CBD5E0;border-radius:12px;font-size:16px;background:#FAF7F0;font-family:inherit;width:100%}
   .err{color:#C0392B;font-weight:700;font-size:14px;text-align:center}
   .ok{color:#1F6B3A;font-weight:700;font-size:14px;text-align:center}
   .hide{display:none!important}
   #certImg{width:100%;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
-  table{width:100%;border-collapse:collapse;font-size:14px}
-  th{background:#0F1B2D;color:#FAF7F0;padding:10px;text-align:right}
-  td{padding:10px;border-bottom:1px solid #eee;text-align:right;vertical-align:top}
-  .spin{font-size:14px;text-align:center;color:#4A5568}
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <!-- الصفحة الرئيسية -->
-  <section id="home" class="uaeframe">
-  <div class="card" style="margin:0">
-    <h1>عام العزم 2027</h1>
-    <p>عزمنا من عزم حكومتنا. اختر المحور الذي تعزم عليه، واكتب عزمك لعام 2027، وتحصل على شهادتك باسمك.</p>
-    <div class="tracks" id="trHome"></div>
-    <button class="main" id="goForm">سجّل عزمك الآن</button>
-  </div>
+  <section id="home" class="home">
+    <div class="stripes"></div>
+    <div class="hero">
+      <div class="badge"><span class="bt">عام العزم</span><span class="by">2027</span></div>
+      <span class="tag">عزمنا من عزم حكومتنا</span>
+      <p class="sub">اختر محورك، واكتب عزمك لعام 2027، وخذ شهادتك باسمك.</p>
+    </div>
+    <div class="axes" id="trHome"></div>
+    <div class="actions">
+      <button class="cta" id="goForm">سجّل عزمك الآن</button>
+      <a class="ghost2" href="table.html">هذه ما عزمنا عليه: عزائم المشاركين</a>
+      <p class="note">تحصل بعد التسجيل على شهادة تحفظها على جوالك أو ترسلها على بريدك.</p>
+    </div>
+    <div class="stripes"></div>
   </section>
 
   <!-- نموذج التسجيل -->
@@ -86,7 +95,8 @@
 
 <script>
 const API = 'https://script.google.com/macros/s/AKfycbxWFk9D9jRW0G-GA8KF9b9-AUQYVq4xOaHLpvrm7eaVfEXQCwAMDooN9D262lr2zhcKVA/exec';
-const TRACKS = ['العلم','التطوع','البيئة','الثقافة','الصحة','الأسرة'];
+const TRACKS = ['العلم','التطوع','البيئة','الاقتصاد','الصحة','الأسرة'];
+const ICONS = {'العلم':'📘','التطوع':'🤝','البيئة':'🌿','الاقتصاد':'💼','الصحة':'💚','الأسرة':'🏡'};
 const BLOCKED = ['كلب','حمار','زنا','شرموطة','عاهرة','ملعون','الإمارات سيئة','اكره الإمارات','تسقط الإمارات','fuck','shit','bitch','asshole','whore','slut','bastard','retard','nigger','fag','hate the uae','uae sucks','down with the uae'];
 let track = 0, rec = null;
 
@@ -98,8 +108,8 @@ function buildTracks(el) {
   el.innerHTML = '';
   TRACKS.forEach((t, i) => {
     const b = document.createElement('button');
-    b.className = 'tr' + (i === track ? ' on' : '');
-    b.textContent = t;
+    b.className = 'axis' + (i === track ? ' on' : '');
+    b.innerHTML = '<span class="ico">' + ICONS[t] + '</span>' + t;
     b.onclick = () => { track = i; buildTracks($('trHome')); };
     el.appendChild(b);
   });
