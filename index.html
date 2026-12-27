@@ -324,11 +324,22 @@ $('sendMail').onclick = () => {
     form.appendChild(i);
   });
   document.body.appendChild(form);
+  const btn = $('sendMail');
+  btn.disabled = true;
+  $('mailMsg').className = 'ok';
+  $('mailMsg').textContent = 'يرجى الانتظار لحين إرسال الشهادة...';
+  mailPending = true;
+  frame.onload = () => {
+    if (!mailPending) return;
+    mailPending = false;
+    btn.disabled = false;
+    $('mailMsg').className = 'ok';
+    $('mailMsg').textContent = 'تم الإرسال';
+  };
   form.submit();
   form.remove();
-  $('mailMsg').className = 'ok';
-  $('mailMsg').textContent = 'تم إرسال طلب الشهادة على بريدك، تفقد بريدك خلال دقائق.';
 };
+let mailPending = false;
 
 // جدول العزائم
 async function loadTable() {
