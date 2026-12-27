@@ -209,6 +209,7 @@ function drawCert(name, axis, goal, date, code) {
         x.fillStyle = '#0F1B2D';
         x.font = (on ? '900' : '700') + ' 20px "Noto Naskh Arabic", serif';
         x.fillText(t, bx + bw / 2, top + h / 2 + 1);
+        if (on) { x.strokeStyle = '#0F1B2D'; x.lineWidth = 1; x.strokeText(t, bx + bw / 2, top + h / 2 + 1); }
       });
       // الاسم
       x.fillStyle = '#2F5D8C';
