@@ -30,12 +30,14 @@
 .pl th:nth-child(2),.pl td:nth-child(2){width:18%;font-size:12px}
 .pl th,.pl td{padding:8px 6px;border-bottom:1px solid #EFE6CC;text-align:center;font-size:14px;vertical-align:top}
 .pl th{background:#F3E6C8;color:#0F1B2D;font-weight:900}
+  @keyframes cntBlink{0%,100%{opacity:1}50%{opacity:.15}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <a class="back" href="./">← الرجوع للرئيسية</a>
   <p style="text-align:center;margin:0;font-size:15px;font-weight:900;color:#E11D2A;line-height:1.2">اسحب للأسفل لتحديث الصفحة</p>
+  <p id="cnt" style="text-align:center;margin:0;font-size:17px;font-weight:900;color:#1E4FA8;animation:cntBlink 1.2s ease-in-out infinite"></p>
   <h1>عزائم المشاركين 2027</h1>
   <div class="card">
     <p>ما عزم عليه الآخرون.</p>
@@ -55,6 +57,7 @@
 
   window.__renderRows = function (res) {
     var rows = (res && res.ok && res.rows) ? res.rows.slice().reverse() : [];
+    var cnt = document.getElementById('cnt'); if (cnt) cnt.textContent = 'عدد العزائم المدخلة: ' + rows.length;
     if (!rows.length) { body.className = 'msg'; body.textContent = 'لا توجد عزائم بعد.'; return; }
     var html = '<table class="pl"><thead><tr><th>التاريخ</th><th>المحور</th><th>العزم</th></tr></thead><tbody>';
     rows.forEach(function (r) { html += '<tr><td>' + esc(r.date) + '</td><td>' + esc(r.axis) + '</td><td class="g">' + esc(r.goal) + '</td></tr>'; });
