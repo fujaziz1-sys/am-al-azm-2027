@@ -25,12 +25,12 @@
   .home .stripes.bottom::after{content:"";position:absolute;left:0;right:0;top:100%;height:40px;background:#EE1C25}
   .home{container-type:inline-size}
   .home{display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:calc(100vh - 36px);padding:4px 0}
-  .home{gap:0;height:127mm;min-height:0}
+  .home{gap:0;height:142mm;min-height:0}
   .home>.hero,.home>.axes,.home>.actions{flex:1 1 0;min-height:0}
   .home>.hero{justify-content:center;flex:0 0 30%;min-height:0;gap:3px;padding-top:0}
   .home>.home-sub{flex:0 0 auto;margin:0;padding:6px 0}
   .home>.tag{flex:0 0 auto;align-self:center;margin-top:6px}
-  .home>.axes{flex:1 1 0;padding:0 12px;gap:6px}
+  .home>.axes{flex:1 1 0;padding:0 12px;gap:10px}
   .home>.actions{flex:0 0 auto;gap:2px}
   .home>.axes{align-content:center}
   .home>.actions{justify-content:flex-start;padding-top:14px;padding-bottom:0}
@@ -40,11 +40,11 @@
   .badge .bt,.badge .by{display:none}
   .tag{display:inline-block;background:#E4F2E8;color:#00602A;border-radius:99px;padding:5px 13px;font-size:13px;font-weight:700}
   .sub{margin:0;font-size:14px;line-height:1.7;color:#4A5568;text-align:center}
-  .axes{display:grid;grid-template-columns:repeat(4,64px);grid-template-rows:repeat(2,64px);grid-auto-flow:column;gap:8px;justify-content:center;padding:0}
-  .axis{cursor:pointer;transition:transform .15s ease,background .15s ease;background:#F3E6C8;border:1.5px solid #C9A227;border-radius:10px;width:64px;height:64px;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 2px;text-align:center;font-family:inherit;font-weight:900;font-size:10px;color:#0F1B2D;box-shadow:0 3px 8px rgba(15,27,45,.06)}
+  .axes{display:grid;grid-template-columns:repeat(4,72px);grid-template-rows:repeat(2,100px);grid-auto-flow:column;gap:10px;justify-content:center;padding:0}
+  .axis{cursor:pointer;transition:transform .15s ease,background .15s ease;background:#F3E6C8;border:1.5px solid #C9A227;border-radius:10px;width:72px;height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 2px;text-align:center;font-family:inherit;font-weight:900;font-size:12px;color:#0F1B2D;box-shadow:0 3px 8px rgba(15,27,45,.06)}
   .axis:hover{transform:translateY(-2px)}
   .axis:active{transform:scale(.96)}
-  .axis .ico{display:block;font-size:28px;line-height:1.1;margin-bottom:3px}
+  .axis .ico{display:block;font-size:38px;line-height:1.1;margin-bottom:6px}
   .axis .ico{animation:none}
   .axis.on{background:#C9A227;color:#0F1B2D;-webkit-text-fill-color:#0F1B2D;font-weight:900;border:3px solid #0F1B2D;box-shadow:0 0 0 2px #F3E6C8 inset,0 4px 12px rgba(15,27,45,.35);transform:scale(1.08)}
   .axis.on .ico{opacity:1}
