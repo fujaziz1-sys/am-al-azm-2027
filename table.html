@@ -66,7 +66,7 @@
     s.onerror = function () {
       s.remove();
       if (++tries < 3) { setTimeout(load, 1500); return; }
-      window.location.replace(API + '?action=view');
+      window.location.replace('https://docs.google.com/spreadsheets/d/e/2PACX-1vTqwf2KN_LIXAVa0eur07XXitMcv-Ci-j67wogL4VZSbOtu3ZpRIkZnudqB22ddAcazLdFZNTSj4wdW/pubhtml/sheet?headers=false&gid=133416853');
     };
     s.src = API + '?action=table&callback=__renderRows&t=' + Date.now();
     document.body.appendChild(s);
