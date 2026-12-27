@@ -115,7 +115,7 @@
       <button class="cta" id="sendMail">أرسل الشهادة للبريد</button>
     </div>
     <div id="mailMsg" class="ok"></div>
-    <div class="stripes"></div>
+    <div style="height:8px;border-radius:9px;background:#E5DCC0;overflow:hidden"><div id="mailBar" style="height:100%;width:0%;background:linear-gradient(90deg,#00732F 0 33.33%,#FFFFFF 33.33% 66.66%,#000 66.66%);transition:width .3s ease"></div></div>
   </section>
 
 </div>
@@ -307,14 +307,27 @@ $('sendMail').onclick = async () => {
   if (!/^\S+@\S+\.\S+$/.test(email)) { $('mailMsg').className = 'err'; $('mailMsg').textContent = 'اكتب بريداً إلكترونياً صحيحاً أولاً.'; return; }
   const btn = $('sendMail');
   btn.disabled = true;
+  const bar = $('mailBar');
+  let prog = 0;
+  bar.style.width = '0%';
+  const setProg = (v) => { bar.style.width = Math.round(v) + '%'; };
   $('mailMsg').className = 'ok';
-  $('mailMsg').textContent = 'يرجى الانتظار لحين إرسال الشهادة...';
+  $('mailMsg').textContent = 'يرجى الانتظار لحين إرسال الشهادة... 0%';
+  const timer = setInterval(() => {
+    prog = prog + (90 - prog) * 0.08;
+    setProg(prog);
+    $('mailMsg').textContent = 'يرجى الانتظار لحين إرسال الشهادة... ' + Math.round(prog) + '%';
+  }, 300);
   try {
     await fetch(API, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' },
       body: JSON.stringify({ action: 'mail', email, name: certData.name, axis: certData.axis, goal: certData.goal, code: certData.code }) });
+    clearInterval(timer);
+    setProg(100);
     $('mailMsg').className = 'ok';
-    $('mailMsg').textContent = 'تم الإرسال';
+    $('mailMsg').textContent = 'تم الإرسال 100%';
   } catch (err) {
+    clearInterval(timer);
+    setProg(0);
     $('mailMsg').className = 'err';
     $('mailMsg').textContent = 'تعذر إرسال الشهادة، حاول مرة ثانية.';
   } finally {
