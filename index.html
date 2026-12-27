@@ -7,15 +7,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box}
-  body{margin:0;background:#FAF7F0;color:#0F1B2D;font-family:'Tajawal',system-ui,sans-serif}
+  body{margin:0;background:radial-gradient(circle at 50% -10%,#FFF6DA 0,#FAF7F0 55%);color:#0F1B2D;font-family:'Tajawal',system-ui,sans-serif}
   .wrap{max-width:420px;margin:0 auto;padding:18px;min-height:100vh;display:flex;flex-direction:column;gap:14px}
-  h1{margin:6px 0 0;font-family:'Noto Naskh Arabic',serif;font-size:26px;text-align:center}
+  h1{margin:6px 0 0;font-family:'Noto Naskh Arabic',serif;font-size:28px;text-align:center;letter-spacing:.5px}
+  h1::after{content:"";display:block;width:84px;height:3px;margin:10px auto 0;border-radius:9px;background:linear-gradient(90deg,#C9A227,#00732F,#C9A227)}
   h2{margin:0;font-size:21px;font-weight:900}
   p{margin:0;font-size:14px;line-height:1.7;color:#4A5568;text-align:center}
   .card{background:#fff;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 4px 18px rgba(15,27,45,.08)}
   .tracks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .tr{border:1px solid #C9A227;background:#E8D6B0;color:#0F1B2D;border-radius:99px;padding:10px 4px;font-weight:700;font-size:14px;cursor:pointer}
   .tr.on{background:#0F1B2D;color:#FAF7F0;border-color:#0F1B2D}
+  .tr{transition:transform .2s ease,box-shadow .2s ease}
+  .tr:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(201,162,39,.35)}
+  .tr:active{transform:scale(.97)}
+  button.main,button.gold{transition:transform .15s ease,filter .15s ease}
+  button.main:hover,button.gold:hover{filter:brightness(1.08)}
+  button.main:active,button.gold:active{transform:scale(.98)}
+  .uaeframe{background:linear-gradient(#00732F 0 33.33%,#FFFFFF 33.33% 66.66%,#000000 66.66%);padding:10px;border-radius:24px;border-left:14px solid #FF0000}
   button.main{background:#0F1B2D;color:#FAF7F0;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:900;cursor:pointer;width:100%}
   button.gold{background:#C9A227;color:#0F1B2D;border:0;border-radius:14px;padding:13px;font-size:16px;font-weight:900;cursor:pointer;width:100%}
   button.ghost{background:none;border:0;color:#0F1B2D;font-size:15px;font-weight:700;cursor:pointer;align-self:flex-start;padding:4px 0}
@@ -35,11 +43,13 @@
 <div class="wrap">
 
   <!-- الصفحة الرئيسية -->
-  <section id="home" class="card">
+  <section id="home" class="uaeframe">
+  <div class="card" style="margin:0">
     <h1>عام العزم 2027</h1>
     <p>عزمنا من عزم حكومتنا. اختر المحور الذي تعزم عليه، واكتب عزمك لعام 2027، وتحصل على شهادتك باسمك.</p>
     <div class="tracks" id="trHome"></div>
     <button class="main" id="goForm">سجّل عزمك الآن</button>
+  </div>
   </section>
 
   <!-- نموذج التسجيل -->
