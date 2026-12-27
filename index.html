@@ -276,11 +276,18 @@ $('sendMail').onclick = async () => {
   const email = $('mailTo').value.trim();
   if (!/^\S+@\S+\.\S+$/.test(email)) { $('mailMsg').className = 'err'; $('mailMsg').textContent = 'اكتب بريداً إلكترونياً صحيحاً أولاً.'; return; }
   $('mailMsg').className = 'ok'; $('mailMsg').textContent = 'جاري إرسال الشهادة إلى بريدك، انتظر لحظة...';
+  const params = { action: 'mail', email, name: certData.name, axis: certData.axis, goal: certData.goal, code: certData.code };
   try {
-    await jsonp({ action: 'mail', email, name: certData.name, axis: certData.axis, goal: certData.goal, code: certData.code });
+    await jsonp(params);
     $('mailMsg').className = 'ok'; $('mailMsg').textContent = 'تم إرسال الشهادة على بريدك.';
   } catch (e) {
-    $('mailMsg').className = 'err'; $('mailMsg').textContent = 'تعذر إرسال الشهادة الآن. حاول مرة ثانية.';
+    // احتياطي للجوال: طلب مباشر بدون قراءة الرد، لأن الإرسال يتم من الخادم
+    try {
+      await fetch(API + '?' + new URLSearchParams(params).toString(), { mode: 'no-cors', cache: 'no-store' });
+      $('mailMsg').className = 'ok'; $('mailMsg').textContent = 'تم إرسال طلب الشهادة على بريدك، تفقد بريدك خلال دقائق.';
+    } catch (e2) {
+      $('mailMsg').className = 'err'; $('mailMsg').textContent = 'تعذر إرسال الشهادة الآن. حاول مرة ثانية.';
+    }
   }
 };
 
