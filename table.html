@@ -24,8 +24,11 @@
 .list li{background:#fff;border:1px solid #E2CF95;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
 .list .ax{font-weight:900;color:#1E4FA8;font-size:14px}
 .list .gl{color:#0F1B2D;font-size:16px;line-height:1.7}
-.pl{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
-.pl th,.pl td{padding:10px;border-bottom:1px solid #EFE6CC;text-align:center;font-size:15px}
+.pl{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;table-layout:fixed}
+.pl td.g{text-align:right;word-break:break-word;line-height:1.6}
+.pl th:nth-child(1),.pl td:nth-child(1){width:22%;font-size:12px}
+.pl th:nth-child(2),.pl td:nth-child(2){width:18%;font-size:12px}
+.pl th,.pl td{padding:8px 6px;border-bottom:1px solid #EFE6CC;text-align:center;font-size:14px;vertical-align:top}
 .pl th{background:#F3E6C8;color:#0F1B2D;font-weight:900}
 </style>
 </head>
@@ -52,8 +55,8 @@
   window.__renderRows = function (res) {
     var rows = (res && res.ok && res.rows) ? res.rows.slice().reverse() : [];
     if (!rows.length) { body.className = 'msg'; body.textContent = 'لا توجد عزائم بعد.'; return; }
-    var html = '<table class="pl"><thead><tr><th>التاريخ</th><th>المحور</th></tr></thead><tbody>';
-    rows.forEach(function (r) { html += '<tr><td>' + esc(r.date) + '</td><td>' + esc(r.axis) + '</td></tr>'; });
+    var html = '<table class="pl"><thead><tr><th>التاريخ</th><th>المحور</th><th>العزم</th></tr></thead><tbody>';
+    rows.forEach(function (r) { html += '<tr><td>' + esc(r.date) + '</td><td>' + esc(r.axis) + '</td><td class="g">' + esc(r.goal) + '</td></tr>'; });
     body.className = ''; body.innerHTML = html + '</tbody></table>';
   };
 
