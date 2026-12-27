@@ -80,6 +80,7 @@
     <p class="sub home-sub" style="font-size:15px;font-weight:900;color:#0F1B2D">اختر محورك وسجّل عزمك</p>
     <div class="axes" id="trHome"></div>
     <div class="actions">
+      <p style="font-size:15px;font-weight:900;color:#0F1B2D;margin:0">⬆ اختار المحور</p>
       <button class="cta" id="goForm" style="background:transparent;box-shadow:none;border:0;padding:2px 8px;font-size:20px;font-weight:900;color:#E11D2A;text-shadow:0 0 6px rgba(237,28,36,.75),0 0 14px rgba(237,28,36,.45)"><span style="animation:blinkTxt 1.4s ease-in-out infinite;display:inline-block">سجّل عزمك الآن</span></button>
       <a class="ghost2" href="table.html" style="border:0;color:#1E4FA8;font-weight:900;font-size:14px;padding:2px">اطلع على عزائم المشاركين</a>
       <p class="note" style="font-size:12px;font-weight:900;color:#00732F;margin:0">توجد شهادات للمشاركين</p>
@@ -137,7 +138,7 @@ function buildTracks(el) {
     const b = document.createElement('button');
     b.className = 'axis' + (i === track ? ' on' : '');
     b.innerHTML = '<span class="ico">' + ICONS[t] + '</span>' + t;
-    b.onclick = () => { track = i; buildTracks($('trHome')); };
+    b.onclick = () => { track = i; buildTracks($('trHome')); openForm(); };
     el.appendChild(b);
   });
 }
@@ -358,7 +359,8 @@ async function loadTable() {
 }
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
-$('goForm').onclick = () => { $('axisName').textContent = TRACKS[track]; $('formErr').textContent = ''; show('form'); };
+function openForm() { $('axisName').textContent = TRACKS[track]; $('formErr').textContent = ''; show('form'); }
+$('goForm').onclick = openForm;
 $('backHome').onclick = () => show('home');
 $('backHome2').onclick = () => show('home');
 buildTracks($('trHome'));
