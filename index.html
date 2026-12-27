@@ -40,7 +40,7 @@
   .badge .bt,.badge .by{display:none}
   .tag{display:inline-block;background:#E4F2E8;color:#00602A;border-radius:99px;padding:5px 13px;font-size:13px;font-weight:700}
   .sub{margin:0;font-size:14px;line-height:1.7;color:#4A5568;text-align:center}
-  .axes{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,64px);grid-auto-flow:column;gap:8px;justify-content:center;padding:0}
+  .axes{display:grid;grid-template-columns:repeat(4,64px);grid-template-rows:repeat(2,64px);grid-auto-flow:column;gap:8px;justify-content:center;padding:0}
   .axis{cursor:pointer;transition:transform .15s ease,background .15s ease;background:#F3E6C8;border:1.5px solid #C9A227;border-radius:10px;width:64px;height:64px;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 2px;text-align:center;font-family:inherit;font-weight:900;font-size:10px;color:#0F1B2D;box-shadow:0 3px 8px rgba(15,27,45,.06)}
   .axis:hover{transform:translateY(-2px)}
   .axis:active{transform:scale(.96)}
@@ -123,8 +123,8 @@
 
 <script>
 const API = 'https://script.google.com/macros/s/AKfycbxWFk9D9jRW0G-GA8KF9b9-AUQYVq4xOaHLpvrm7eaVfEXQCwAMDooN9D262lr2zhcKVA/exec';
-const TRACKS = ['العلم','التطوع','البيئة','الاقتصاد','الصحة','الأسرة'];
-const ICONS = {'العلم':'📘','التطوع':'🤝','البيئة':'🌿','الاقتصاد':'💼','الصحة':'💚','الأسرة':'🏡'};
+const TRACKS = ['العلم','التطوع','البيئة','الاقتصاد','الصحة','الأسرة','الدين','الرياضة'];
+const ICONS = {'العلم':'📘','التطوع':'🤝','البيئة':'🌿','الاقتصاد':'💼','الصحة':'💚','الأسرة':'🏡','الدين':'🕌','الرياضة':'⚽'};
 const BLOCKED = ['كلب','حمار','زنا','شرموطة','عاهرة','ملعون','الإمارات سيئة','اكره الإمارات','تسقط الإمارات','fuck','shit','bitch','asshole','whore','slut','bastard','retard','nigger','fag','hate the uae','uae sucks','down with the uae'];
 let track = -1, rec = null;
 
@@ -196,7 +196,7 @@ function drawCert(name, axis, goal, date, code) {
       x.fillRect(120, 462, 912, 84);
       // المحاور الستة
       const gap = 8, left = 140, total = 872, top = 478, h = 52;
-      const bw = (total - gap * 5) / 6;
+      const bw = (total - gap * 7) / 8;
       TRACKS.forEach((t, i) => {
         const bx = left + i * (bw + gap);
         const on = t === axis;
