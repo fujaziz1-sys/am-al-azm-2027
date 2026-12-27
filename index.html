@@ -289,6 +289,7 @@ $('send').onclick = async () => {
   $('send').disabled = true; $('send').textContent = 'جاري الإرسال...';
   rec = { name, goal, code, axis: TRACKS[track] };
   try {
+    await jsonp({ action: 'submit', name, axis: TRACKS[track], goal, code });
     await showCert(name, TRACKS[track], goal, code);
   } catch (e) {
     $('formErr').textContent = e.message === 'network' || e.message === 'timeout'
