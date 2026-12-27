@@ -64,7 +64,9 @@
   .err{color:#C0392B;font-weight:700;font-size:14px;text-align:center}
   .ok{color:#1F6B3A;font-weight:700;font-size:14px;text-align:center}
   .hide{display:none!important}
-  #certImg{width:100%;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+  #certImg{width:100%;max-height:44vh;object-fit:contain;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+  #cert{gap:8px;padding:12px}
+  #cert h2{margin:0;font-size:18px}
 </style>
 </head>
 <body>
@@ -80,7 +82,6 @@
     <p id="regHint" class="sub home-sub" style="cursor:pointer;font-size:16px;font-weight:900;color:#E11D2A;text-shadow:0 0 6px rgba(237,28,36,.6),0 0 14px rgba(237,28,36,.35);margin:0"><span style="font-size:22px">👇</span> اختر المحور وسجّل عزمك <span style="font-size:22px">👇</span></p>
     <div class="axes" id="trHome"></div>
     <div class="actions">
-      <a class="ghost2" href="table.html" style="border:0;color:#1E4FA8;font-weight:900;font-size:14px;padding:2px">اطلع على عزائم المشاركين</a>
       <p class="note" style="font-size:12px;font-weight:900;color:#00732F;margin:0">توجد شهادات للمشاركين</p>
     </div>
   </section>
@@ -114,6 +115,7 @@
       <button class="cta" id="sendMail">أرسل الشهادة للبريد</button>
     </div>
     <div id="mailMsg" class="ok"></div>
+    <a href="table.html" style="text-align:center;color:#1E4FA8;font-weight:900;font-size:14px;text-decoration:none;padding:4px">اطلع على عزائم المشاركين</a>
     <div style="height:8px;border-radius:9px;background:#E5DCC0;overflow:hidden"><div id="mailBar" style="height:100%;width:0%;background:linear-gradient(90deg,#00732F 0 33.33%,#FFFFFF 33.33% 66.66%,#000 66.66%);transition:width .3s ease"></div></div>
   </section>
 
