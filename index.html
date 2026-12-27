@@ -290,7 +290,11 @@ $('send').onclick = async () => {
   $('send').disabled = true; $('send').textContent = 'جاري الإرسال...';
   rec = { name, goal, code, axis: TRACKS[track] };
   try {
-    await jsonp({ action: 'submit', name, axis: TRACKS[track], goal, code });
+    await jsonp({ action: 'submit', name, axis: TRACKS[track], goal, code }).catch(async (e) => {
+      if (e.message !== 'network' && e.message !== 'timeout') throw e;
+      await fetch(API, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ action: 'submit', name, axis: TRACKS[track], goal, code }) });
+    });
     await showCert(name, TRACKS[track], goal, code);
   } catch (e) {
     $('formErr').textContent = e.message === 'network' || e.message === 'timeout'
