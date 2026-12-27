@@ -201,12 +201,12 @@ function drawCert(name, axis, goal, date, code) {
         const on = t === axis;
         x.beginPath();
         x.roundRect ? x.roundRect(bx, top, bw, h, 6) : x.rect(bx, top, bw, h);
-        x.fillStyle = on ? '#0F1B2D' : '#FFFFFF';
+        x.fillStyle = on ? '#C9A227' : '#FFFFFF';
         x.fill();
         x.strokeStyle = on ? '#0F1B2D' : '#B8C4D2';
         x.lineWidth = 1.5; x.stroke();
-        x.fillStyle = on ? '#FFFFFF' : '#0F1B2D';
-        x.font = '700 19px "Noto Naskh Arabic", serif';
+        x.fillStyle = '#0F1B2D';
+        x.font = (on ? '900' : '700') + ' 19px "Noto Naskh Arabic", serif';
         x.fillText(t, bx + bw / 2, top + h / 2 + 1);
       });
       // الاسم
