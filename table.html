@@ -38,7 +38,7 @@
   <a class="back" href="./" style="margin-right:12px">← إصدار الشهادة</a>
   <h1>عزائم المشاركين 2027</h1>
   <div class="card">
-    <p>ما عزم عليه الآخرون، دون ذكر الأسماء.</p>
+    <p>ما عزم عليه الآخرون.</p>
     <div id="body" class="msg">جاري التحميل...</div>
   </div>
 </div>
@@ -67,7 +67,7 @@
     s.onerror = function () {
       s.remove();
       if (++tries < 3) { setTimeout(load, 1500); return; }
-      body.className = 'msg'; body.textContent = 'تعذر تحميل العزائم الآن. حدّث الصفحة وحاول مرة ثانية.';
+      body.className = 'msg'; body.innerHTML = 'تعذر تحميل العزائم هنا. <a href="' + API + '?action=view" style="color:#1E4FA8;font-weight:900">اضغط هنا لعرض العزائم</a>';
     };
     s.src = API + '?action=table&callback=__renderRows&t=' + Date.now();
     document.body.appendChild(s);
