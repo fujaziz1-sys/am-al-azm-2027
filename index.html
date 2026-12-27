@@ -37,7 +37,8 @@
   button.gold{background:#C9A227;color:#0F1B2D;border:0;border-radius:14px;padding:13px;font-family:inherit;font-size:16px;font-weight:900;cursor:pointer;width:100%}
   button.ghost{background:none;border:0;color:#0F1B2D;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;align-self:flex-start;padding:4px 0}
   label{font-weight:700;font-size:14px}
-  input,textarea{padding:13px;border:1px solid #CBD5E0;border-radius:12px;font-size:16px;background:#FAF7F0;font-family:inherit;width:100%}
+  input,textarea{padding:13px;border:1.5px solid #E2CF95;border-radius:14px;font-size:16px;background:#FBF8EF;font-family:inherit;width:100%;color:#0F1B2D}
+  input:focus,textarea:focus{outline:none;border-color:#C9A227;box-shadow:0 0 0 3px rgba(201,162,39,.2)}
   .err{color:#C0392B;font-weight:700;font-size:14px;text-align:center}
   .ok{color:#1F6B3A;font-weight:700;font-size:14px;text-align:center}
   .hide{display:none!important}
@@ -65,19 +66,22 @@
   </section>
 
   <!-- نموذج التسجيل -->
-  <section id="form" class="card hide">
+  <section id="form" class="card hide" style="border:1.5px solid #E2CF95;border-top:0;border-bottom:0;border-radius:0;box-shadow:none;background:#FFFFFF;padding:18px">
+    <div class="stripes"></div>
     <button class="ghost" id="backHome">← الرجوع</button>
     <h2>سجّل عزمك</h2>
     <div style="background:#0F1B2D;color:#FAF7F0;border-radius:14px;padding:12px 16px;font-size:15px">المحور: <strong id="axisName" style="color:#C9A227"></strong></div>
     <div style="display:flex;flex-direction:column;gap:6px"><label for="name">الاسم</label><input id="name" type="text" placeholder="اكتب اسمك كما تريد أن يظهر"></div>
     <div style="display:flex;flex-direction:column;gap:6px"><label for="goal">هدفك لعام 2027</label><textarea id="goal" rows="4" placeholder="أنا عازم على أن أحقق..."></textarea></div>
     <div id="formErr" class="err"></div>
-    <button class="main" id="send">أرسل وعدي</button>
+    <button class="cta" id="send">أرسل وعدي</button>
     <p>تُراجَع البصمة قبل ظهورها، وتحصل بعد الإرسال على شهادتك.</p>
+    <div class="stripes"></div>
   </section>
 
   <!-- الشهادة -->
-  <section id="cert" class="card hide">
+  <section id="cert" class="card hide" style="border:1.5px solid #E2CF95;border-top:0;border-bottom:0;border-radius:0;box-shadow:none;background:#FFFFFF;padding:18px">
+    <div class="stripes"></div>
     <button class="ghost" id="backHome2">← الرجوع للرئيسية</button>
     <h2>شهادتك</h2>
     <img id="certImg" alt="شهادتك في عام العزم 2027">
@@ -86,9 +90,10 @@
     <div style="display:flex;flex-direction:column;gap:6px">
       <label for="mailTo">إرسال الشهادة على بريدك (اختياري)</label>
       <input id="mailTo" type="email" placeholder="name@example.com" style="direction:ltr;text-align:right">
-      <button class="main" id="sendMail">أرسل الشهادة للبريد</button>
+      <button class="cta" id="sendMail">أرسل الشهادة للبريد</button>
     </div>
     <div id="mailMsg" class="ok"></div>
+    <div class="stripes"></div>
   </section>
 
 </div>
