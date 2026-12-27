@@ -182,14 +182,14 @@ function drawCert(name, axis, goal, date, code) {
       x.font = '700 40px "Noto Naskh Arabic", serif';
       x.fillText(name, 576, 428);
       // العزم
-      x.fillStyle = '#0F1B2D';
-      x.font = '400 27px "Noto Naskh Arabic", serif';
+      x.fillStyle = '#00732F';
+      x.font = '700 34px "Noto Naskh Arabic", serif';
       const maxW = 880;
       const words = goal.split(' ');
       const lines = []; let line = '';
       words.forEach(w => { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; });
       if (line) lines.push(line);
-      const lh = 40, startY = 645 - ((lines.length - 1) * lh) / 2;
+      const lh = 46, startY = 645 - ((lines.length - 1) * lh) / 2;
       lines.forEach((ln, i) => x.fillText(ln, 576, startY + i * lh));
       // التاريخ (يسار "تاريخ الالتزام")
       x.fillStyle = '#2F5D8C';
