@@ -311,7 +311,8 @@ $('sendMail').onclick = async () => {
   $('mailMsg').className = 'ok';
   $('mailMsg').textContent = 'يرجى الانتظار لحين إرسال الشهادة...';
   try {
-    await jsonp({ action: 'mail', email, name: certData.name, axis: certData.axis, goal: certData.goal, code: certData.code });
+    await fetch(API, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ action: 'mail', email, name: certData.name, axis: certData.axis, goal: certData.goal, code: certData.code }) });
     $('mailMsg').className = 'ok';
     $('mailMsg').textContent = 'تم الإرسال';
   } catch (err) {
