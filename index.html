@@ -86,7 +86,7 @@
     <button class="ghost" id="backHome2">← الرجوع للرئيسية</button>
     <h2>شهادتك</h2>
     <img id="certImg" alt="شهادتك في عام العزم 2027">
-    <p>لحفظ الشهادة على جوالك: اضغط على الصورة مطولاً واختر «حفظ الصورة»، أو اضغط الزر التالي.</p>
+    <p>اضغط على الشهادة نفسها لحفظها على جوالك مباشرة.</p>
     <a id="dl" class="gold" style="display:block;text-align:center;text-decoration:none;border-radius:14px;padding:13px;font-weight:900" download="شهادة-عام-العزم-2027.png">حفظ الشهادة (صورة)</a>
     <div id="saveMsg" class="ok"></div>
     <div style="display:flex;flex-direction:column;gap:6px">
@@ -266,6 +266,10 @@ $('send').onclick = async () => {
     $('send').disabled = false; $('send').textContent = 'أرسل وعدي';
   }
 };
+
+// الضغط على الشهادة نفسها يحفظها مباشرة
+$('certImg').style.cursor = 'pointer';
+$('certImg').onclick = () => $('dl').click();
 
 // إرسال الشهادة للبريد
 $('sendMail').onclick = async () => {
