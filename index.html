@@ -78,7 +78,7 @@ const BLOCKED = ['كلب','حمار','زنا','شرموطة','عاهرة','مل�
 let track = 0, rec = null;
 
 const $ = (id) => document.getElementById(id);
-function show(id) { ['home','form','cert','table'].forEach(s => $(s).classList.toggle('hide', s !== id)); window.scrollTo(0, 0); }
+function show(id) { ['home','form','cert'].forEach(s => $(s).classList.toggle('hide', s !== id)); window.scrollTo(0, 0); }
 
 // أزرار المحاور
 function buildTracks(el) {
