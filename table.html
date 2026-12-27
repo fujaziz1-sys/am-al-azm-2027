@@ -10,7 +10,7 @@
   body{margin:0;background:radial-gradient(circle at 50% -10%,#FFF6DA 0,#FAF7F0 55%);color:#0F1B2D;font-family:'Tajawal',system-ui,sans-serif;position:relative;overflow-x:hidden}
   body::before{content:"";position:fixed;inset:0;background:linear-gradient(#00732F 0 33.33%,#FFFFFF 33.33% 66.66%,#000000 66.66%);opacity:.07;pointer-events:none;z-index:0}
   body::after{content:"";position:fixed;top:0;bottom:0;right:0;width:9%;background:#FF0000;opacity:.07;pointer-events:none;z-index:0}
-  .wrap{position:relative;z-index:1;max-width:420px;margin:0 auto;padding:18px;display:flex;flex-direction:column;gap:6px;min-height:100vh}
+  .wrap{position:relative;z-index:1;max-width:420px;margin:0 auto;padding:18px;display:flex;flex-direction:column;gap:2px;min-height:100vh}
   h1{margin:0 auto;font-family:'Noto Naskh Arabic',serif;font-size:20px;font-weight:700;text-align:center;border:2px solid #C9A227;border-radius:12px;padding:6px 18px;background:#fff;width:fit-content;color:#0F1B2D}
   h1::after{content:"";display:block;width:84px;height:3px;margin:10px auto 0;border-radius:9px;background:linear-gradient(90deg,#C9A227,#00732F,#C9A227)}
   .card{background:#fff;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 4px 18px rgba(15,27,45,.08)}
@@ -35,9 +35,9 @@
 </head>
 <body>
 <div class="wrap">
+  <div id="cnt" style="position:absolute;top:14px;left:18px;font-size:22px;font-weight:900;color:#1E4FA8;animation:cntBlink 1.2s ease-in-out infinite"></div>
   <a class="back" href="./">← الرجوع للرئيسية</a>
   <p style="text-align:center;margin:0;font-size:15px;font-weight:900;color:#E11D2A;line-height:1.2">اسحب للأسفل لتحديث الصفحة</p>
-  <p id="cnt" style="text-align:center;margin:0;font-size:17px;font-weight:900;color:#1E4FA8;animation:cntBlink 1.2s ease-in-out infinite"></p>
   <h1>عزائم المشاركين 2027</h1>
   <div class="card">
     <p>ما عزم عليه الآخرون.</p>
@@ -57,7 +57,7 @@
 
   window.__renderRows = function (res) {
     var rows = (res && res.ok && res.rows) ? res.rows.slice().reverse() : [];
-    var cnt = document.getElementById('cnt'); if (cnt) cnt.textContent = 'عدد العزائم المدخلة: ' + rows.length;
+    var cnt = document.getElementById('cnt'); if (cnt) cnt.textContent = rows.length;
     if (!rows.length) { body.className = 'msg'; body.textContent = 'لا توجد عزائم بعد.'; return; }
     var html = '<table class="pl"><thead><tr><th>التاريخ</th><th>المحور</th><th>العزم</th></tr></thead><tbody>';
     rows.forEach(function (r) { html += '<tr><td>' + esc(r.date) + '</td><td>' + esc(r.axis) + '</td><td class="g">' + esc(r.goal) + '</td></tr>'; });
