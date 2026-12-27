@@ -125,7 +125,7 @@ const API = 'https://script.google.com/macros/s/AKfycbxWFk9D9jRW0G-GA8KF9b9-AUQY
 const TRACKS = ['العلم','التطوع','البيئة','الاقتصاد','الصحة','الأسرة'];
 const ICONS = {'العلم':'📘','التطوع':'🤝','البيئة':'🌿','الاقتصاد':'💼','الصحة':'💚','الأسرة':'🏡'};
 const BLOCKED = ['كلب','حمار','زنا','شرموطة','عاهرة','ملعون','الإمارات سيئة','اكره الإمارات','تسقط الإمارات','fuck','shit','bitch','asshole','whore','slut','bastard','retard','nigger','fag','hate the uae','uae sucks','down with the uae'];
-let track = 0, rec = null;
+let track = -1, rec = null;
 
 const $ = (id) => document.getElementById(id);
 function show(id) { ['home','form','cert'].forEach(s => $(s).classList.toggle('hide', s !== id)); window.scrollTo(0, 0); }
@@ -358,13 +358,13 @@ async function loadTable() {
 }
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
-function openForm() { $('axisName').textContent = TRACKS[track]; $('formErr').textContent = ''; show('form'); }
+function openForm() { if (track < 0) return; $("axisName").textContent = TRACKS[track]; $('formErr').textContent = ''; show('form'); }
 $('goForm').onclick = openForm;
 $('backHome').onclick = () => show('home');
 $('backHome2').onclick = () => show('home');
 buildTracks($('trHome'));
 // فتح نموذج التسجيل مباشرة إذا كان الرابط ينتهي بـ #form
-if (location.hash === '#form') { $('axisName').textContent = TRACKS[track]; show('form'); }
+if (location.hash === '#form' && track >= 0) { $('axisName').textContent = TRACKS[track]; show('form'); }
 </script>
 </body>
 </html>
