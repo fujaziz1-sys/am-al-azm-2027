@@ -35,17 +35,17 @@
   .home>.axes{align-content:center}
   .home>.actions{justify-content:flex-start;padding-top:14px;padding-bottom:0}
   .hero{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:8px}
-  .badge{position:relative;width:76px;height:76px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:url('shield.png') center/100% 100% no-repeat;font-family:'Noto Naskh Arabic',serif;color:#5C4208;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+  .badge{position:relative;width:76px;height:76px;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:url('shield.png') center/contain no-repeat;font-family:'Noto Naskh Arabic',serif;color:#5C4208;text-shadow:0 1px 0 rgba(255,255,255,.6)}
   .badge::before{content:none}
   .bt{font-size:8px;font-weight:700;letter-spacing:.5px}
   .by{font-size:14px;font-weight:700;line-height:1}
   .tag{display:inline-block;background:#E4F2E8;color:#00602A;border-radius:99px;padding:5px 13px;font-size:13px;font-weight:700}
   .sub{margin:0;font-size:14px;line-height:1.7;color:#4A5568;text-align:center}
-  .axes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:0 16px}
-  .axis{cursor:pointer;transition:transform .15s ease,background .15s ease;background:#FFFFFF;border:1.5px solid #E2CF95;border-radius:12px;padding:5px 2px;text-align:center;font-family:inherit;font-weight:900;font-size:11px;color:#0F1B2D;box-shadow:0 3px 8px rgba(15,27,45,.06)}
+  .axes{display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center;padding:0}
+  .axis{cursor:pointer;transition:transform .15s ease,background .15s ease;background:#FFFFFF;border:1.5px solid #E2CF95;border-radius:10px;width:64px;height:64px;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 2px;text-align:center;font-family:inherit;font-weight:900;font-size:10px;color:#0F1B2D;box-shadow:0 3px 8px rgba(15,27,45,.06)}
   .axis:hover{transform:translateY(-2px)}
   .axis:active{transform:scale(.96)}
-  .axis .ico{display:block;font-size:20px;line-height:1.1;margin-bottom:2px}
+  .axis .ico{display:block;font-size:18px;line-height:1.1;margin-bottom:2px}
   .axis .ico{animation:none}
   .axis.on{background:#0F1B2D;color:#FBF8EF;border-color:#0F1B2D}
   .actions{display:flex;flex-direction:column;gap:10px}
