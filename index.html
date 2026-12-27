@@ -37,9 +37,10 @@
   .hero{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:8px}
   .badge{position:relative;width:96px;height:96px;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;background:url('coin.png') center/contain no-repeat;font-family:'Noto Naskh Arabic',serif;color:#5C4208;text-shadow:0 1px 0 rgba(255,255,255,.6)}
   .badge::before{content:none}
-  .badge .bt,.badge .by{display:none}
-  .bt{font-size:9px;font-weight:700;letter-spacing:0;line-height:1.1}
-  .by{font-size:18px;font-weight:700;line-height:1}
+  .badge{width:120px!important;height:120px!important}
+  .badge .bt,.badge .by{position:absolute;left:0;right:0;text-align:center;color:#2B1D02;text-shadow:0 1px 0 rgba(255,240,180,.7);line-height:1}
+  .badge .bt{top:36%;transform:translateY(-50%);font-size:15px;font-weight:900}
+  .badge .by{top:62%;transform:translateY(-50%);font-size:20px;font-weight:900;font-family:Arial,sans-serif}
   .tag{display:inline-block;background:#E4F2E8;color:#00602A;border-radius:99px;padding:5px 13px;font-size:13px;font-weight:700}
   .sub{margin:0;font-size:14px;line-height:1.7;color:#4A5568;text-align:center}
   .axes{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,64px);grid-auto-flow:column;gap:8px;justify-content:center;padding:0}
@@ -188,7 +189,9 @@ function drawCert(name, axis, goal, date, code) {
         x.save();
         if (frameImg.complete && frameImg.naturalWidth) x.drawImage(frameImg, cx - r, cy - r, r * 2, r * 2);
         x.textAlign = 'center'; x.textBaseline = 'middle';
-        x.fillStyle = '#5C4208';
+        x.fillStyle = '#2B1D02';
+        x.font = '900 15px "Noto Naskh Arabic", serif'; x.fillText('عام العزم', cx, cy - r * 0.11);
+        x.font = '900 22px Arial, sans-serif'; x.fillText('2027', cx, cy + r * 0.28);
         x.restore();
       })(576, 150, 54);
       x.textAlign = 'center'; x.textBaseline = 'middle';
