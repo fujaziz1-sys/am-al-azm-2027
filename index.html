@@ -286,6 +286,8 @@ $('goForm').onclick = () => { $('axisName').textContent = TRACKS[track]; $('form
 $('backHome').onclick = () => show('home');
 $('backHome2').onclick = () => show('home');
 buildTracks($('trHome'));
+// فتح نموذج التسجيل مباشرة إذا كان الرابط ينتهي بـ #form
+if (location.hash === '#form') { $('axisName').textContent = TRACKS[track]; show('form'); }
 </script>
 </body>
 </html>
