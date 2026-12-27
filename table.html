@@ -67,7 +67,7 @@
     s.onerror = function () {
       s.remove();
       if (++tries < 3) { setTimeout(load, 1500); return; }
-      body.className = 'msg'; body.innerHTML = 'تعذر تحميل العزائم هنا. <a href="' + API + '?action=view" style="color:#1E4FA8;font-weight:900">اضغط هنا لعرض العزائم</a>';
+      window.location.replace(API + '?action=view');
     };
     s.src = API + '?action=table&callback=__renderRows&t=' + Date.now();
     document.body.appendChild(s);
