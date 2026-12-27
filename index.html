@@ -173,7 +173,7 @@ function dubaiDate() {
 
 // رسم الشهادة على صورة الخلفية
 const frameImg = new Image();
-frameImg.src = 'coin.png';
+frameImg.src = 'coin.png?v=14';
 const frameReady = new Promise(r => { if (frameImg.complete && frameImg.naturalWidth) r(); else { frameImg.onload = r; frameImg.onerror = r; } });
 function drawCert(name, axis, goal, date, code) {
   return new Promise((resolve, reject) => {
@@ -237,7 +237,7 @@ function drawCert(name, axis, goal, date, code) {
       resolve(c);
     });
     img.onerror = () => reject(new Error('img'));
-    img.src = 'bg.png';
+    img.src = 'bg.png?v=14';
   });
 }
 
