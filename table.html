@@ -20,6 +20,10 @@
   th{background:#0F1B2D;color:#FAF7F0;padding:10px;text-align:right}
   td{padding:10px;border-bottom:1px solid #eee;text-align:right;vertical-align:top;line-height:1.6}
   .msg{text-align:center;color:#4A5568;font-size:14px;padding:12px 0}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;text-align:right}
+.list li{background:#fff;border:1px solid #E2CF95;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.list .ax{font-weight:900;color:#1E4FA8;font-size:14px}
+.list .gl{color:#0F1B2D;font-size:16px;line-height:1.7}
 </style>
 </head>
 <body>
@@ -45,9 +49,9 @@
   window.__renderRows = function (res) {
     var rows = (res && res.ok && res.rows) ? res.rows : [];
     if (!rows.length) { body.className = 'msg'; body.textContent = 'لا توجد عزائم بعد.'; return; }
-    var html = '<table><thead><tr><th>المحور</th><th>العزم</th></tr></thead><tbody>';
-    rows.forEach(function (r) { html += '<tr><td>' + esc(r.axis) + '</td><td>' + esc(r.goal) + '</td></tr>'; });
-    body.className = ''; body.innerHTML = html + '</tbody></table>';
+    var html = '<ol class="list">';
+    rows.forEach(function (r) { html += '<li><span class="ax">' + esc(r.axis) + '</span><span class="gl">' + esc(r.goal) + '</span></li>'; });
+    body.className = ''; body.innerHTML = html + '</ol>';
   };
 
   var tries = 0;
