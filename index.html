@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منصة عام العزم 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#FAF7F0;color:#0F1B2D;font-family:'Tajawal',system-ui,sans-serif}
+  .wrap{max-width:420px;margin:0 auto;padding:18px;min-height:100vh;display:flex;flex-direction:column;gap:14px}
+  h1{margin:6px 0 0;font-family:'Noto Naskh Arabic',serif;font-size:26px;text-align:center}
+  h2{margin:0;font-size:21px;font-weight:900}
+  p{margin:0;font-size:14px;line-height:1.7;color:#4A5568;text-align:center}
+  .card{background:#fff;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 4px 18px rgba(15,27,45,.08)}
+  .tracks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .tr{border:1px solid #C9A227;background:#E8D6B0;color:#0F1B2D;border-radius:99px;padding:10px 4px;font-weight:700;font-size:14px;cursor:pointer}
+  .tr.on{background:#0F1B2D;color:#FAF7F0;border-color:#0F1B2D}
+  button.main{background:#0F1B2D;color:#FAF7F0;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:900;cursor:pointer;width:100%}
+  button.gold{background:#C9A227;color:#0F1B2D;border:0;border-radius:14px;padding:13px;font-size:16px;font-weight:900;cursor:pointer;width:100%}
+  button.ghost{background:none;border:0;color:#0F1B2D;font-size:15px;font-weight:700;cursor:pointer;align-self:flex-start;padding:4px 0}
+  label{font-weight:700;font-size:14px}
+  input,textarea{padding:13px;border:1px solid #CBD5E0;border-radius:12px;font-size:16px;background:#FAF7F0;font-family:inherit;width:100%}
+  .err{color:#C0392B;font-weight:700;font-size:14px;text-align:center}
+  .ok{color:#1F6B3A;font-weight:700;font-size:14px;text-align:center}
+  .hide{display:none!important}
+  #certImg{width:100%;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{background:#0F1B2D;color:#FAF7F0;padding:10px;text-align:right}
+  td{padding:10px;border-bottom:1px solid #eee;text-align:right;vertical-align:top}
+  .spin{font-size:14px;text-align:center;color:#4A5568}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- الصفحة الرئيسية -->
+  <section id="home" class="card">
+    <h1>عام العزم 2027</h1>
+    <p>عزمنا من عزم حكومتنا. اختر المحور الذي تعزم عليه، واكتب عزمك لعام 2027، وتحصل على شهادتك باسمك.</p>
+    <div class="tracks" id="trHome"></div>
+    <button class="main" id="goForm">سجّل عزمك الآن</button>
+  </section>
+
+  <!-- نموذج التسجيل -->
+  <section id="form" class="card hide">
+    <button class="ghost" id="backHome">← الرجوع</button>
+    <h2>سجّل عزمك</h2>
+    <div style="background:#0F1B2D;color:#FAF7F0;border-radius:14px;padding:12px 16px;font-size:15px">المحور: <strong id="axisName" style="color:#C9A227"></strong></div>
+    <div style="display:flex;flex-direction:column;gap:6px"><label for="name">الاسم</label><input id="name" type="text" placeholder="اكتب اسمك كما تريد أن يظهر"></div>
+    <div style="display:flex;flex-direction:column;gap:6px"><label for="goal">هدفك لعام 2027</label><textarea id="goal" rows="4" placeholder="أنا عازم على أن أحقق..."></textarea></div>
+    <div id="formErr" class="err"></div>
+    <button class="main" id="send">أرسل وعدي</button>
+    <p>تُراجَع البصمة قبل ظهورها، وتحصل بعد الإرسال على شهادتك.</p>
+  </section>
+
+  <!-- الشهادة -->
+  <section id="cert" class="card hide">
+    <button class="ghost" id="backHome2">← الرجوع للرئيسية</button>
+    <h2>شهادتك</h2>
+    <img id="certImg" alt="شهادتك في عام العزم 2027">
+    <p>لحفظ الشهادة على جوالك: اضغط على الصورة مطولاً واختر «حفظ الصورة»، أو اضغط الزر التالي.</p>
+    <a id="dl" class="gold" style="display:block;text-align:center;text-decoration:none;border-radius:14px;padding:13px;font-weight:900" download="شهادة-عام-العزم-2027.png">حفظ الشهادة (صورة)</a>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <label for="mailTo">إرسال الشهادة على بريدك (اختياري)</label>
+      <input id="mailTo" type="email" placeholder="name@example.com" style="direction:ltr;text-align:right">
+      <button class="main" id="sendMail">أرسل الشهادة للبريد</button>
+    </div>
+    <div id="mailMsg" class="ok"></div>
+  </section>
+
+</div>
+
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbxWFk9D9jRW0G-GA8KF9b9-AUQYVq4xOaHLpvrm7eaVfEXQCwAMDooN9D262lr2zhcKVA/exec';
+const TRACKS = ['العلم','التطوع','البيئة','الثقافة','الصحة','الأسرة'];
+const BLOCKED = ['كلب','حمار','زنا','شرموطة','عاهرة','ملعون','الإمارات سيئة','اكره الإمارات','تسقط الإمارات','fuck','shit','bitch','asshole','whore','slut','bastard','retard','nigger','fag','hate the uae','uae sucks','down with the uae'];
+let track = 0, rec = null;
+
+const $ = (id) => document.getElementById(id);
+function show(id) { ['home','form','cert','table'].forEach(s => $(s).classList.toggle('hide', s !== id)); window.scrollTo(0, 0); }
+
+// أزرار المحاور
+function buildTracks(el) {
+  el.innerHTML = '';
+  TRACKS.forEach((t, i) => {
+    const b = document.createElement('button');
+    b.className = 'tr' + (i === track ? ' on' : '');
+    b.textContent = t;
+    b.onclick = () => { track = i; buildTracks($('trHome')); };
+    el.appendChild(b);
+  });
+}
+
+// فحص النص
+function bad(name, goal) {
+  const lo = goal.toLowerCase().normalize('NFKC');
+  const ln = name.toLowerCase().normalize('NFKC');
+  if (BLOCKED.some(w => lo.includes(w.toLowerCase()) || ln.includes(w.toLowerCase()))) return true;
+  if (goal.replace(/\s/g, '').length < 10) return true;
+  if (/(.)\1{5,}/.test(lo)) return true;
+  return false;
+}
+
+// طلب إلى الخادم بدون مشكلة CORS
+function jsonp(params) {
+  return new Promise((resolve, reject) => {
+    const cb = '__al' + Math.random().toString(36).slice(2);
+    const s = document.createElement('script');
+    const timer = setTimeout(() => { cleanup(); reject(new Error('timeout')); }, 25000);
+    function cleanup() { clearTimeout(timer); delete window[cb]; s.remove(); }
+    window[cb] = (d) => { cleanup(); d && d.ok ? resolve(d) : reject(new Error((d && d.msg) || 'fail')); };
+    s.onerror = () => { cleanup(); reject(new Error('network')); };
+    s.src = API + '?' + new URLSearchParams(Object.assign({}, params, { callback: cb })).toString();
+    document.head.appendChild(s);
+  });
+}
+
+function dubaiDate() {
+  return new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dubai', day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date());
+}
+
+// رسم الشهادة على صورة الخلفية
+function drawCert(name, axis, goal, date, code) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = 1152; c.height = 864;
+      const x = c.getContext('2d');
+      x.drawImage(img, 0, 0, 1152, 864);
+      x.textAlign = 'center'; x.textBaseline = 'middle';
+      // إزالة الأسطر القديمة في الخلفية (المحاور والعنوان الفرعي)
+      x.fillStyle = '#FBF7EB';
+      x.fillRect(120, 462, 912, 84);
+      // المحاور الستة
+      const gap = 8, left = 140, total = 872, top = 478, h = 52;
+      const bw = (total - gap * 5) / 6;
+      TRACKS.forEach((t, i) => {
+        const bx = left + i * (bw + gap);
+        const on = t === axis;
+        x.beginPath();
+        x.roundRect ? x.roundRect(bx, top, bw, h, 6) : x.rect(bx, top, bw, h);
+        x.fillStyle = on ? '#0F1B2D' : '#FFFFFF';
+        x.fill();
+        x.strokeStyle = on ? '#0F1B2D' : '#B8C4D2';
+        x.lineWidth = 1.5; x.stroke();
+        x.fillStyle = on ? '#FFFFFF' : '#0F1B2D';
+        x.font = '700 19px "Noto Naskh Arabic", serif';
+        x.fillText(t, bx + bw / 2, top + h / 2 + 1);
+      });
+      // الاسم
+      x.fillStyle = '#2F5D8C';
+      x.font = '700 40px "Noto Naskh Arabic", serif';
+      x.fillText(name, 576, 428);
+      // العزم
+      x.fillStyle = '#0F1B2D';
+      x.font = '400 27px "Noto Naskh Arabic", serif';
+      const maxW = 880;
+      const words = goal.split(' ');
+      const lines = []; let line = '';
+      words.forEach(w => { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; });
+      if (line) lines.push(line);
+      const lh = 40, startY = 645 - ((lines.length - 1) * lh) / 2;
+      lines.forEach((ln, i) => x.fillText(ln, 576, startY + i * lh));
+      // التاريخ (يسار "تاريخ الالتزام")
+      x.fillStyle = '#2F5D8C';
+      x.font = '700 24px Arial, sans-serif';
+      x.fillText(date, 230, 737);
+      // رقم التحقق
+      x.fillStyle = '#4A5568';
+      x.font = '13px Arial, sans-serif';
+      x.textAlign = 'left';
+      x.fillText(code, 150, 800);
+      resolve(c);
+    };
+    img.onerror = () => reject(new Error('img'));
+    img.src = 'bg.png';
+  });
+}
+
+let certData = null;
+
+async function showCert(name, axis, goal, code) {
+  certData = { name, axis, goal, code, date: dubaiDate() };
+  const canvas = await drawCert(name, axis, goal, certData.date, code);
+  const url = canvas.toDataURL('image/png');
+  $('certImg').src = url;
+  $('dl').href = url;
+  $('dl').onclick = async (ev) => {
+    try {
+      const dl = await window.claude?.use?.('downloads');
+      if (dl) {
+        ev.preventDefault();
+        const bin = atob(url.split(',')[1]);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        await dl.save({ filename: 'شهادة-عام-العزم-2027.png', data: bytes });
+      }
+    } catch (e) { /* the plain link remains as fallback */ }
+  };
+  $('mailMsg').textContent = '';
+  show('cert');
+}
+
+// إرسال العزم
+$('send').onclick = async () => {
+  const name = $('name').value.trim();
+  const goal = $('goal').value.trim();
+  $('formErr').textContent = '';
+  if (!name || !goal) { $('formErr').textContent = 'الرجاء كتابة الاسم والهدف قبل الإرسال.'; return; }
+  if (bad(name, goal)) { $('formErr').textContent = 'النص يحتوي على كلمات غير لائقة أو لا يعبّر عن عزم واضح. اكتب عزماً لائقاً ومحترماً يخص 2027.'; return; }
+  const code = 'AL-2027-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+  $('send').disabled = true; $('send').textContent = 'جاري الإرسال...';
+  rec = { name, goal, code, axis: TRACKS[track] };
+  try {
+    await showCert(name, TRACKS[track], goal, code);
+  } catch (e) {
+    $('formErr').textContent = e.message === 'network' || e.message === 'timeout'
+      ? 'تعذر الوصول للخادم الآن. حاول مرة ثانية.'
+      : 'لم تُصدر الشهادة. راجع النص وحاول مرة ثانية.';
+  } finally {
+    $('send').disabled = false; $('send').textContent = 'أرسل وعدي';
+  }
+};
+
+// إرسال الشهادة للبريد
+$('sendMail').onclick = async () => {
+  const email = $('mailTo').value.trim();
+  if (!/^\S+@\S+\.\S+$/.test(email)) { $('mailMsg').className = 'err'; $('mailMsg').textContent = 'اكتب بريداً إلكترونياً صحيحاً أولاً.'; return; }
+  $('mailMsg').className = 'ok'; $('mailMsg').textContent = 'جاري الإرسال...';
+  try {
+    await jsonp({ action: 'mail', email, name: certData.name, axis: certData.axis, goal: certData.goal, code: certData.code });
+    $('mailMsg').className = 'ok'; $('mailMsg').textContent = 'تم إرسال الشهادة على بريدك.';
+  } catch (e) {
+    $('mailMsg').className = 'err'; $('mailMsg').textContent = 'تعذر إرسال الشهادة الآن. حاول مرة ثانية.';
+  }
+};
+
+// جدول العزائم
+async function loadTable() {
+  show('table');
+  $('tableBody').className = 'spin'; $('tableBody').textContent = 'جاري التحميل...';
+  try {
+    const d = await jsonp({ action: 'table' });
+    const rows = d.rows || [];
+    if (!rows.length) { $('tableBody').textContent = 'لا توجد عزائم بعد.'; return; }
+    let html = '<table><thead><tr><th>المحور</th><th>العزم</th></tr></thead><tbody>';
+    rows.forEach(r => { html += '<tr><td>' + esc(r.axis) + '</td><td>' + esc(r.goal) + '</td></tr>'; });
+    $('tableBody').className = ''; $('tableBody').innerHTML = html + '</tbody></table>';
+  } catch (e) {
+    $('tableBody').textContent = 'تعذر تحميل العزائم الآن.';
+  }
+}
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+$('goForm').onclick = () => { $('axisName').textContent = TRACKS[track]; $('formErr').textContent = ''; show('form'); };
+$('backHome').onclick = () => show('home');
+$('backHome2').onclick = () => show('home');
+$('backHome3').onclick = () => show('home');
+buildTracks($('trHome'));
+</script>
+</body>
+</html>
