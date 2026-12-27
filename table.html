@@ -43,7 +43,7 @@
 </div>
 <script>
   // رابط الخدمة (Apps Script) اللي يرجع العزائم المعتمدة فقط بدون الأسماء
-  var API = 'https://script.google.com/macros/s/AKfycbxWFk9D9jRW0G-GA8KF9b9-AUQYVq4xOaHLpvrm7eaVfEXQCwAMDooN9D262lr2zhcKVA/exec';
+  var API_UNUSED = 'https://script.google.com/macros/s/AKfycbxWFk9D9jRW0G-GA8KF9b9-AUQYVq4xOaHLpvrm7eaVfEXQCwAMDooN9D262lr2zhcKVA/exec';
   var body = document.getElementById('body');
 
   function esc(s) {
@@ -60,18 +60,11 @@
     body.className = ''; body.innerHTML = html + '</tbody></table>';
   };
 
-  var tries = 0;
-  function load() {
-    var s = document.createElement('script');
-    s.onerror = function () {
-      s.remove();
-      if (++tries < 3) { setTimeout(load, 1500); return; }
-      window.location.replace('https://docs.google.com/spreadsheets/d/e/2PACX-1vTqwf2KN_LIXAVa0eur07XXitMcv-Ci-j67wogL4VZSbOtu3ZpRIkZnudqB22ddAcazLdFZNTSj4wdW/pubhtml/sheet?headers=false&gid=133416853');
-    };
-    s.src = API + '?action=table&callback=__renderRows&t=' + Date.now();
-    document.body.appendChild(s);
-  }
-  load();
+  // العزائم المعتمدة من ملف pledges.json على نفس الموقع (بدون أسماء أو إيميلات)
+  fetch('pledges.json?v=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('bad'); return r.json(); })
+    .then(function (rows) { window.__renderRows({ ok: true, rows: rows }); })
+    .catch(function () { body.className = 'msg'; body.textContent = 'تعذر تحميل العزائم الآن. حدّث الصفحة وحاول مرة ثانية.'; });
 </script>
 </body>
 </html>
