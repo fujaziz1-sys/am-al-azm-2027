@@ -303,43 +303,24 @@ $('certImg').onclick = () => $('dl').click();
 
 // إرسال الشهادة للبريد
 // إرسال الشهادة للبريد: نموذج مخفي يرسل إلى الخادم مباشرة (يعمل على الجوال والكمبيوتر)
-$('sendMail').onclick = () => {
+$('sendMail').onclick = async () => {
   const email = $('mailTo').value.trim();
   if (!/^\S+@\S+\.\S+$/.test(email)) { $('mailMsg').className = 'err'; $('mailMsg').textContent = 'اكتب بريداً إلكترونياً صحيحاً أولاً.'; return; }
-  let frame = document.getElementById('mailFrame');
-  if (!frame) {
-    frame = document.createElement('iframe');
-    frame.name = 'mailFrame'; frame.id = 'mailFrame';
-    frame.style.display = 'none';
-    document.body.appendChild(frame);
-  }
-  const form = document.createElement('form');
-  form.method = 'GET';
-  form.action = API;
-  form.target = 'mailFrame';
-  const fields = { action: 'mail', email, name: certData.name, axis: certData.axis, goal: certData.goal, code: certData.code };
-  Object.keys(fields).forEach(k => {
-    const i = document.createElement('input');
-    i.type = 'hidden'; i.name = k; i.value = fields[k];
-    form.appendChild(i);
-  });
-  document.body.appendChild(form);
   const btn = $('sendMail');
   btn.disabled = true;
   $('mailMsg').className = 'ok';
   $('mailMsg').textContent = 'يرجى الانتظار لحين إرسال الشهادة...';
-  mailPending = true;
-  frame.onload = () => {
-    if (!mailPending) return;
-    mailPending = false;
-    btn.disabled = false;
+  try {
+    await jsonp({ action: 'mail', email, name: certData.name, axis: certData.axis, goal: certData.goal, code: certData.code });
     $('mailMsg').className = 'ok';
     $('mailMsg').textContent = 'تم الإرسال';
-  };
-  form.submit();
-  form.remove();
+  } catch (err) {
+    $('mailMsg').className = 'err';
+    $('mailMsg').textContent = 'تعذر إرسال الشهادة، حاول مرة ثانية.';
+  } finally {
+    btn.disabled = false;
+  }
 };
-let mailPending = false;
 
 // جدول العزائم
 async function loadTable() {
