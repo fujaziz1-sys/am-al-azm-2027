@@ -50,10 +50,18 @@
     body.className = ''; body.innerHTML = html + '</tbody></table>';
   };
 
-  var s = document.createElement('script');
-  s.onerror = function () { body.className = 'msg'; body.textContent = 'تعذر تحميل العزائم الآن.'; };
-  s.src = API + '?action=table&callback=__renderRows';
-  document.body.appendChild(s);
+  var tries = 0;
+  function load() {
+    var s = document.createElement('script');
+    s.onerror = function () {
+      s.remove();
+      if (++tries < 3) { setTimeout(load, 1500); return; }
+      body.className = 'msg'; body.textContent = 'تعذر تحميل العزائم الآن. حدّث الصفحة وحاول مرة ثانية.';
+    };
+    s.src = API + '?action=table&callback=__renderRows&t=' + Date.now();
+    document.body.appendChild(s);
+  }
+  load();
 </script>
 </body>
 </html>
