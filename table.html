@@ -47,7 +47,7 @@
   }
 
   window.__renderRows = function (res) {
-    var rows = (res && res.ok && res.rows) ? res.rows : [];
+    var rows = (res && res.ok && res.rows) ? res.rows.slice().reverse() : [];
     if (!rows.length) { body.className = 'msg'; body.textContent = 'لا توجد عزائم بعد.'; return; }
     var html = '<ol class="list">';
     rows.forEach(function (r) { html += '<li><span class="ax">' + esc(r.axis) + '</span><span class="gl">' + esc(r.goal) + '</span></li>'; });
