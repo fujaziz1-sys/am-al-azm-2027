@@ -179,6 +179,21 @@ function drawCert(name, axis, goal, date, code) {
       c.width = 1152; c.height = 864;
       const x = c.getContext('2d');
       x.drawImage(img, 0, 0, 1152, 864);
+      // شعار عام العزم فوق العنوان
+      (function drawBadge(cx, cy, r) {
+        x.save();
+        x.beginPath(); x.arc(cx, cy, r + 8, 0, Math.PI * 2); x.fillStyle = '#C9A227'; x.fill();
+        x.beginPath(); x.arc(cx, cy, r + 4, 0, Math.PI * 2); x.fillStyle = '#FBF8EF'; x.fill();
+        const g = x.createRadialGradient(cx - r * 0.3, cy - r * 0.4, r * 0.1, cx, cy, r);
+        g.addColorStop(0, '#FFF6D1'); g.addColorStop(0.45, '#D9B54A'); g.addColorStop(0.78, '#A8831F'); g.addColorStop(1, '#E8CB6A');
+        x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fillStyle = g; x.fill();
+        x.beginPath(); x.arc(cx, cy, r - 8, 0, Math.PI * 2); x.setLineDash([3, 3]); x.strokeStyle = 'rgba(92,66,8,.5)'; x.lineWidth = 1; x.stroke(); x.setLineDash([]);
+        x.textAlign = 'center'; x.textBaseline = 'middle';
+        x.fillStyle = '#5C4208';
+        x.font = '700 15px "Noto Naskh Arabic", serif'; x.fillText('عام العزم', cx, cy - r * 0.28);
+        x.font = '700 30px Arial, sans-serif'; x.fillText('2027', cx, cy + r * 0.24);
+        x.restore();
+      })(576, 150, 44);
       x.textAlign = 'center'; x.textBaseline = 'middle';
       // إزالة الأسطر القديمة في الخلفية (المحاور والعنوان الفرعي)
       x.fillStyle = '#FBF7EB';
