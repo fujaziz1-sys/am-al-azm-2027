@@ -225,6 +225,10 @@ function drawCert(name, axis, goal, date, code) {
       if (line) lines.push(line);
       const lh = 46, startY = 645 - ((lines.length - 1) * lh) / 2;
       lines.forEach((ln, i) => x.fillText(ln, 576, startY + i * lh));
+      // شكر الختام فوق "2027" في الإطار السفلي
+      x.fillStyle = '#0F1B2D';
+      x.font = '700 22px "Noto Naskh Arabic", serif';
+      x.fillText('وشكرا على المشاركة في ميثاق العزم', 576, 728);
       // التاريخ (يسار "تاريخ الالتزام")
       x.fillStyle = '#2F5D8C';
       x.font = '700 24px Arial, sans-serif';
