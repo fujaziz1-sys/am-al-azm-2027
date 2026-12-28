@@ -181,72 +181,81 @@ const frameImg = new Image();
 frameImg.src = 'coin.png?v=14';
 const frameReady = new Promise(r => { if (frameImg.complete && frameImg.naturalWidth) r(); else { frameImg.onload = r; frameImg.onerror = r; } });
 function drawCert(name, axis, goal, date, code) {
+  const load = (src) => new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
   return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => Promise.all([frameReady, document.fonts.load('900 20px "Noto Naskh Arabic"'), document.fonts.load('700 40px "Noto Naskh Arabic"')]).catch(() => {}).then(() => {
+    Promise.all([
+      load('bg.png?v=14'), load('coin.png?v=14'), load('ghaya_logo.jpg?v=1'),
+      load('stamp.jpg?v=1'), load('sig_scribble.png?v=1'), load('signer_name.png?v=1'),
+      document.fonts.load('900 20px "Noto Naskh Arabic"'), document.fonts.load('700 20px "Noto Naskh Arabic"'), document.fonts.load('400 20px "Noto Naskh Arabic"')
+    ]).then(([bg, coin, logo, stamp, scr, sname]) => {
+      if (!bg) { reject(new Error('img')); return; }
       const c = document.createElement('canvas');
       c.width = 1152; c.height = 864;
       const x = c.getContext('2d');
-      x.drawImage(img, 0, 0, 1152, 864);
-      // شعار عام العزم فوق العنوان
-      (function drawBadge(cx, cy, r) {
-        x.save();
-        if (frameImg.complete && frameImg.naturalWidth) x.drawImage(frameImg, cx - r, cy - r, r * 2, r * 2);
-        x.textAlign = 'center'; x.textBaseline = 'middle';
-        x.restore();
-      })(576, 150, 54);
+      x.drawImage(bg, 0, 0, 1152, 864);
       x.textAlign = 'center'; x.textBaseline = 'middle';
-      // إزالة الأسطر القديمة في الخلفية (المحاور والعنوان الفرعي)
-      x.fillStyle = '#FBF7EB';
-      x.fillRect(120, 462, 912, 84);
-      // المحاور الستة
-      const gap = 8, left = 140, total = 872, top = 478, h = 52;
-      const bw = (total - gap * 7) / 8;
-      TRACKS.forEach((t, i) => {
-        const bx = left + i * (bw + gap);
-        const on = t === axis;
-        x.beginPath();
-        x.roundRect ? x.roundRect(bx, top, bw, h, 6) : x.rect(bx, top, bw, h);
-        x.fillStyle = on ? '#A8E6E1' : '#FFFFFF';
-        x.fill();
-        x.strokeStyle = on ? '#0F1B2D' : '#B8C4D2';
-        x.lineWidth = 1.5; x.stroke();
-        x.fillStyle = '#0F1B2D';
-        x.font = (on ? '900' : '700') + ' 20px "Noto Naskh Arabic", serif';
-        x.fillText(t, bx + bw / 2, top + h / 2 + 1);
-        if (on) { x.strokeStyle = '#0F1B2D'; x.lineWidth = 1; x.strokeText(t, bx + bw / 2, top + h / 2 + 1); }
-      });
-      // الاسم
-      x.fillStyle = '#2F5D8C';
-      x.font = '700 40px "Noto Naskh Arabic", serif';
-      x.fillText(name, 576, 428);
-      // العزم
-      x.fillStyle = '#00732F';
-      x.font = '700 34px "Noto Naskh Arabic", serif';
-      const maxW = 880;
-      const words = goal.split(' ');
-      const lines = []; let line = '';
-      words.forEach(w => { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; });
-      if (line) lines.push(line);
-      const lh = 46, startY = 645 - ((lines.length - 1) * lh) / 2;
-      lines.forEach((ln, i) => x.fillText(ln, 576, startY + i * lh));
-      // شكر الختام فوق "2027" في الإطار السفلي
-      x.fillStyle = '#0F1B2D';
+      // إخفاء العناصر القديمة من الخلفية
+      x.fillStyle = '#FBF7EB'; x.fillRect(120, 284, 912, 426);
+      x.fillStyle = '#FBF7EB'; x.fillRect(405, 252, 342, 30);
+      x.fillStyle = '#FBF7EB'; x.fillRect(130, 706, 300, 48);
+      x.fillStyle = '#FBF7EB'; x.fillRect(466, 744, 222, 88);
+      // الشعارات
+      if (coin) x.drawImage(coin, 235 - 59, 170 - 59, 118, 118);
+      if (logo) {
+        const lw = 118, lh = lw * (logo.height / logo.width);
+        x.globalCompositeOperation = 'multiply';
+        x.drawImage(logo, 910 - lw / 2, 170 - lh / 2, lw, lh);
+        x.globalCompositeOperation = 'source-over';
+      }
+      // العنوان
+      x.fillStyle = '#6B4A12'; x.font = '900 52px "Noto Naskh Arabic", serif';
+      x.fillText('شهادة تقدير وعزم', 576, 326);
+      // النص
+      x.fillStyle = '#0F1B2D'; x.font = '400 22px "Noto Naskh Arabic", serif';
+      x.fillText('تقديراً للمشاركة الفاعلة في ميثاق عام العزم بالإمارات،', 576, 392);
+      x.fillText('يثمّن فريق غاية التطوعي مبادرة', 576, 432);
+      x.fillStyle = '#2F5D8C'; x.font = '700 46px "Noto Naskh Arabic", serif';
+      x.fillText(name, 576, 478);
+      x.fillStyle = '#0F1B2D'; x.font = '400 22px "Noto Naskh Arabic", serif';
+      x.fillText('بتسجيل العزم ضمن مجال', 576, 524);
+      x.fillStyle = '#2F5D8C'; x.font = '700 40px "Noto Naskh Arabic", serif';
+      x.fillText(axis, 576, 570);
+      x.fillStyle = '#0F1B2D'; x.font = '400 22px "Noto Naskh Arabic", serif';
+      x.fillText('خطوة صادقة نحو إنجازٍ مستدام..', 576, 604);
       x.font = '700 22px "Noto Naskh Arabic", serif';
-      x.fillText('وشكرا على المشاركة في ميثاق العزم', 576, 728);
-      // التاريخ (يسار "تاريخ الالتزام")
-      x.fillStyle = '#2F5D8C';
-      x.font = '700 24px Arial, sans-serif';
-      x.fillText(date, 215, 737);
-      // رقم التحقق
-      x.fillStyle = '#4A5568';
-      x.font = '13px Arial, sans-serif';
-      x.textAlign = 'left';
-      x.fillText(code, 150, 800);
+      x.fillText('مع خالص الأمنيات بالتوفيق والنجاح وتحقيق الأهداف.', 576, 636);
+      // التاريخ
+      x.font = '700 22px "Noto Naskh Arabic", serif';
+      x.fillText('تاريخ العزم: ' + date, 840, 702);
+      // الختم والتوقيع والاسم
+      const bx = 250, cx = 315;
+      if (stamp) {
+        const stW = 115, stH = stW * (stamp.height / stamp.width);
+        x.globalCompositeOperation = 'multiply';
+        x.drawImage(stamp, 128, 642, stW, stH);
+        x.globalCompositeOperation = 'source-over';
+      }
+      let y = 644;
+      if (scr) {
+        const sw = 130, sh = sw * (scr.height / scr.width);
+        x.globalCompositeOperation = 'multiply';
+        x.drawImage(scr, cx - sw / 2, y, sw, sh);
+        x.globalCompositeOperation = 'source-over';
+        y += sh + 2;
+      }
+      let nh = 0;
+      if (sname) {
+        const nw = 125; nh = nw * (sname.height / sname.width);
+        x.globalCompositeOperation = 'multiply';
+        x.drawImage(sname, cx - nw / 2, y, nw, nh);
+        x.globalCompositeOperation = 'source-over';
+      }
+      x.fillStyle = '#0F1B2D'; x.font = '700 17px "Noto Naskh Arabic", serif';
+      x.fillText('رئيس فريق غاية التطوعي', cx, y + nh + 9);
+      // شعار 2027 الزخرفي أسفل الإطار بحجم مناسب
+      x.drawImage(bg, 466, 744, 222, 88, 576 - 66, 792 - 26, 133, 53);
       resolve(c);
-    });
-    img.onerror = () => reject(new Error('img'));
-    img.src = 'bg.png?v=14';
+    }).catch(() => reject(new Error('img')));
   });
 }
 
@@ -256,6 +265,7 @@ async function showCert(name, axis, goal, code) {
   certData = { name, axis, goal, code, date: dubaiDate() };
   const canvas = await drawCert(name, axis, goal, certData.date, code);
   const url = canvas.toDataURL('image/png');
+  certData.img = url;
   $('certImg').src = url;
   $('dl').href = url;
   $('dl').onclick = async (ev) => {
@@ -337,7 +347,7 @@ $('sendMail').onclick = async () => {
   }, 300);
   try {
     await fetch(API, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify({ action: 'mail', email, name: certData.name, axis: certData.axis, goal: certData.goal, code: certData.code }) });
+      body: JSON.stringify({ action: 'mail', email, name: certData.name, axis: certData.axis, goal: certData.goal, code: certData.code, img: certData.img }) });
     clearInterval(timer);
     setProg(100);
     $('mailMsg').className = 'ok';
