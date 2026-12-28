@@ -345,6 +345,22 @@ $('send').onclick = async () => {
 
 // إرسال الشهادة للبريد
 // إرسال الشهادة للبريد: نموذج مخفي يرسل إلى الخادم مباشرة (يعمل على الجوال والكمبيوتر)
+function toJpeg(pngUrl) {
+  return new Promise((resolve) => {
+    const i = new Image();
+    i.onload = () => {
+      try {
+        const c = document.createElement('canvas');
+        c.width = i.naturalWidth; c.height = i.naturalHeight;
+        c.getContext('2d').drawImage(i, 0, 0);
+        resolve(c.toDataURL('image/jpeg', 0.92));
+      } catch (e) { resolve(pngUrl); }
+    };
+    i.onerror = () => resolve(pngUrl);
+    i.src = pngUrl;
+  });
+}
+
 $('sendMail').onclick = async () => {
   const email = $('mailTo').value.trim();
   if (!/^\S+@\S+\.\S+$/.test(email)) { $('mailMsg').className = 'err'; $('mailMsg').textContent = 'اكتب بريداً إلكترونياً صحيحاً أولاً.'; return; }
@@ -362,8 +378,10 @@ $('sendMail').onclick = async () => {
     $('mailMsg').textContent = 'يرجى الانتظار لحين إرسال الشهادة... ' + Math.round(prog) + '%';
   }, 300);
   try {
+    // نرسل نسخة JPEG أخف بكثير من PNG، حتى يصل الطلب بسرعة على الجوال
+    const img = await toJpeg(certData.img);
     await fetch(API, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify({ action: 'mail', email, name: certData.name, axis: certData.axis, goal: certData.goal, code: certData.code, img: certData.img }) });
+      body: JSON.stringify({ action: 'mail', email, name: certData.name, axis: certData.axis, goal: certData.goal, code: certData.code, img }) });
     clearInterval(timer);
     setProg(100);
     $('mailMsg').className = 'ok';
