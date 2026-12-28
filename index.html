@@ -94,7 +94,7 @@
     <h2>سجّل عزمك</h2>
     <div style="background:#0F1B2D;color:#FAF7F0;border-radius:14px;padding:12px 16px;font-size:15px">المحور: <strong id="axisName" style="color:#C9A227"></strong></div>
     <div style="display:flex;flex-direction:column;gap:6px"><label for="name">الاسم</label><input id="name" type="text" placeholder="اكتب اسمك كما تريد أن يظهر"></div>
-    <div style="display:flex;flex-direction:column;gap:6px"><label for="goal">هدفك لعام 2027</label><textarea id="goal" rows="4" placeholder="أنا عازم على أن أحقق..."></textarea></div>
+    <div style="display:flex;flex-direction:column;gap:6px"><label for="goal" style="color:#1E4FA8;font-weight:900">هدفك لعام 2027</label><textarea id="goal" rows="4" placeholder="أنا عازم على أن أحقق..."></textarea></div>
     <div id="formErr" class="err"></div>
     <button class="cta" id="send">أرسل وعدي</button>
     <p>ترسل الشهادة بعد مراجعة البيانات.</p>
@@ -290,6 +290,7 @@ $('send').onclick = async () => {
   const goal = $('goal').value.trim();
   $('formErr').textContent = '';
   if (!name || !goal) { $('formErr').textContent = 'الرجاء كتابة الاسم والهدف قبل الإرسال.'; return; }
+  if (goal.split(/\s+/).filter(Boolean).length > 20) { $('formErr').textContent = 'الهدف لا يزيد عن 20 كلمة.'; return; }
   if (bad(name, goal)) { $('formErr').textContent = 'النص يحتوي على كلمات غير لائقة أو لا يعبّر عن عزم واضح. اكتب عزماً لائقاً ومحترماً يخص 2027.'; return; }
   const code = 'AL-2027-' + Math.random().toString(36).slice(2, 8).toUpperCase();
   $('send').disabled = true; $('send').textContent = 'جاري الإرسال...';
