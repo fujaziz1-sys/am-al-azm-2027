@@ -197,6 +197,9 @@ function drawCert(name, axis, goal, date, code) {
       // إخفاء العناصر القديمة من الخلفية
       x.fillStyle = '#FBF7EB'; x.fillRect(120, 284, 912, 426);
       x.fillStyle = '#FBF7EB'; x.fillRect(405, 252, 342, 30);
+      // عام العزم 2027 العربي في الأعلى: نمحوه ونعيد رسمه أصغر
+      x.fillStyle = '#FBF7EB'; x.fillRect(410, 196, 332, 54);
+      { const tw = 250, th = 46 * tw / 312; x.drawImage(bg, 420, 200, 312, 46, 576 - tw / 2, 223 - th / 2, tw, th); }
       x.fillStyle = '#FBF7EB'; x.fillRect(130, 706, 300, 48);
       x.fillStyle = '#FBF7EB'; x.fillRect(466, 744, 222, 88);
       // الشعارات
@@ -209,37 +212,44 @@ function drawCert(name, axis, goal, date, code) {
       }
       // العنوان
       x.fillStyle = '#6B4A12'; x.font = '900 52px "Noto Naskh Arabic", serif';
-      x.fillText('شهادة تقدير وعزم', 576, 326);
+      x.fillText('شهادة تقدير وعزم', 576, 304);
       // النص
       x.fillStyle = '#0F1B2D'; x.font = '400 22px "Noto Naskh Arabic", serif';
-      x.fillText('تقديراً للمشاركة الفاعلة في ميثاق عام العزم بالإمارات،', 576, 392);
-      x.fillText('يثمّن فريق غاية التطوعي مبادرة', 576, 432);
+      x.fillText('تقديراً للمشاركة الفاعلة في ميثاق عام العزم بالإمارات،', 576, 364);
+      x.fillText('يثمّن فريق غاية التطوعي مبادرة', 576, 409);
       x.fillStyle = '#2F5D8C'; x.font = '700 46px "Noto Naskh Arabic", serif';
-      x.fillText(name, 576, 478);
+      x.fillText(name, 576, 454);
       x.fillStyle = '#0F1B2D'; x.font = '400 22px "Noto Naskh Arabic", serif';
-      x.fillText('بتسجيل العزم ضمن مجال', 576, 524);
-      // سطر المجال والهدف: المجال ثم نقطتان ثم الهدف، بلون أخضر واحد
+      x.fillText('بتسجيل العزم ضمن مجال', 576, 499);
+      // سطر المجال والهدف داخل إطار أخضر دائري الأطراف: المجال ثم نقطتان ثم الهدف
       const sepT = ' : ';
-      x.textAlign = 'right';
-      let gSize = 30;
+      let gSize = 24;
       x.font = '400 ' + gSize + 'px "Noto Naskh Arabic", serif';
-      while (gSize > 20 && (x.measureText(goal).width + x.measureText(sepT).width + x.measureText(axis).width) > 860) {
+      while (gSize > 16 && (x.measureText(goal).width + x.measureText(sepT).width + x.measureText(axis).width) > 800) {
         gSize -= 2; x.font = '400 ' + gSize + 'px "Noto Naskh Arabic", serif';
       }
       const wG = x.measureText(goal).width;
-      x.font = '700 34px "Noto Naskh Arabic", serif';
+      x.font = '700 28px "Noto Naskh Arabic", serif';
       const wA = x.measureText(axis).width, wS = x.measureText(sepT).width;
-      let rx = 576 + (wA + wS + wG) / 2;
+      const totalW = wA + wS + wG;
+      const bw = totalW + 60, bh = 50, bxF = 576 - bw / 2, byF = 544 - bh / 2;
+      x.save(); x.beginPath(); x.moveTo(bxF + 25, byF); x.arcTo(bxF + bw, byF, bxF + bw, byF + bh, 25); x.arcTo(bxF + bw, byF + bh, bxF, byF + bh, 25); x.arcTo(bxF, byF + bh, bxF, byF, 25); x.arcTo(bxF, byF, bxF + bw, byF, 25); x.closePath();
+      x.fillStyle = '#FFFDF5'; x.fill(); x.lineWidth = 4; x.strokeStyle = '#00732F'; x.stroke(); x.restore();
+      x.textAlign = 'right';
+      let rx = 576 + totalW / 2;
+      x.font = '700 28px "Noto Naskh Arabic", serif';
       x.fillStyle = '#00732F';
-      x.fillText(axis, rx, 572); rx -= wA;
-      x.fillText(sepT, rx, 572); rx -= wS;
+      x.fillText(axis, rx, 544); rx -= wA;
+      x.fillStyle = '#0F1B2D';
+      x.fillText(sepT, rx, 544); rx -= wS;
+      x.fillStyle = '#00732F';
       x.font = '400 ' + gSize + 'px "Noto Naskh Arabic", serif';
-      x.fillText(goal, rx, 572);
+      x.fillText(goal, rx, 544);
       x.textAlign = 'center';
       x.fillStyle = '#0F1B2D'; x.font = '400 22px "Noto Naskh Arabic", serif';
-      x.fillText('خطوة صادقة نحو إنجازٍ مستدام..', 576, 612);
+      x.fillText('خطوة صادقة نحو إنجازٍ مستدام..', 576, 589);
       x.font = '700 22px "Noto Naskh Arabic", serif';
-      x.fillText('مع خالص الأمنيات بالتوفيق والنجاح وتحقيق الأهداف.', 576, 644);
+      x.fillText('مع خالص الأمنيات بالتوفيق والنجاح وتحقيق الأهداف.', 576, 634);
       // التاريخ
       x.font = '700 22px "Noto Naskh Arabic", serif';
       x.fillText('تاريخ العزم: ' + date, 840, 702);
