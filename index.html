@@ -304,7 +304,7 @@ $('send').onclick = async () => {
   const goal = $('goal').value.trim();
   $('formErr').textContent = '';
   if (!name || !goal) { $('formErr').textContent = 'الرجاء كتابة الاسم والهدف قبل الإرسال.'; return; }
-  if (goal.split(/\s+/).filter(Boolean).length > 20) { $('formErr').textContent = 'الهدف لا يزيد عن 20 كلمة.'; return; }
+  if (goal.split(/\s+/).filter(Boolean).length > 10) { $('formErr').textContent = 'الهدف لا يزيد عن 10 كلمات.'; return; }
   if (bad(name, goal)) { $('formErr').textContent = 'النص يحتوي على كلمات غير لائقة أو لا يعبّر عن عزم واضح. اكتب عزماً لائقاً ومحترماً يخص 2027.'; return; }
   const code = 'AL-2027-' + Math.random().toString(36).slice(2, 8).toUpperCase();
   $('send').disabled = true; $('send').textContent = 'جاري الإرسال...';
